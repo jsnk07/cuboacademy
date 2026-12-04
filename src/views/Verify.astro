@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import type { Lang } from '../i18n/index.ts';
+import { prepareTemplate } from '../lib/template.ts';
+import raw from '../templates/verificar.html?raw';
+
+interface Props { lang: Lang; code?: string }
+const { lang, code = 'CP-2027-0042' } = Astro.props;
+const tpl = prepareTemplate(raw, lang);
+const extra = Astro.props.code ? `${code}/` : '';
+---
+<Base lang={lang} page="verificar" extra={extra} title="CUBO+ Academy · Verificar credencial" background="#0B0D12">
+  <div style="font-family: 'Geist', system-ui, sans-serif; color: #F4F3EF; background: #0B0D12; min-height: 100vh">
+    <Header lang={lang} page="verificar" extra={extra} background="transparent" borderBottom="1px solid #1C1F27" />
+    <template id="tpl" set:html={tpl}></template>
+    <div id="app" data-lang={lang} data-code={code}></div>
+  </div>
+</Base>
+<script>
+  import { mount } from '../lib/render.ts';
+  import { VerifyView } from '../islands/verify.ts';
+  import type { Lang } from '../i18n/index.ts';
+  const root = document.getElementById('app') as HTMLElement;
+  mount(new VerifyView({ lang: root.dataset.lang as Lang, initialCode: root.dataset.code ?? '' }), document.getElementById('tpl') as HTMLTemplateElement, root);
+</script>

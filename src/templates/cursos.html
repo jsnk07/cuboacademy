@@ -1,0 +1,42 @@
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 100vh">
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 96px">
+<p style="margin: 0 0 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #4B4F5A">Catálogo</p>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 76px; letter-spacing: -.04em; line-height: 1">Cursos</h1>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: #4B4F5A; max-width: 680px">Cada curso es un módulo de la guía del estudiante: lecciones, un DIY práctico y una autoevaluación. Inicia sesión para guardar tu avance.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin: 36px 0 28px; padding: 20px; background: #FFFFFF; border: 1px solid #E2E0DA; border-radius: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-esc" style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #4B4F5A">Escuela</span>
+<div role="group" aria-labelledby="f-esc" style="display: flex; flex-wrap: wrap; gap: 8px">
+<x-for list="{{schools}}" as="s">
+<button type="button" aria-pressed="{{s.pressed}}" disabled="{{s.disabled}}" onClick="{{s.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-family: {{s.font}}; font-size: 14px; font-weight: 700; cursor: pointer">{{s.label}}</button>
+</x-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-niv" style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #4B4F5A">Nivel</span>
+<div role="group" aria-labelledby="f-niv" style="display: flex; flex-wrap: wrap; gap: 8px">
+<x-for list="{{levels}}" as="l">
+<button type="button" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{l.border}}; background: {{l.bg}}; color: {{l.fg}}; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{l.label}}</button>
+</x-for>
+</div>
+</div>
+</div>
+
+<p style="margin: 0 0 18px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B4F5A">{{countLabel}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px">
+<x-for list="{{courses}}" as="c">
+<a href="@@url:curso:@@" style="background: {{c.bg}}; border: 1px solid {{c.line}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; color: {{c.ink}}; font-family: {{c.body}}">
+<span style="height: 6px; background: {{c.bar}}"></span>
+<span style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-family: {{c.labelFont}}; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase"><span style="color: {{c.accent}}">{{c.code}}</span><span style="color: {{c.muted}}">{{c.level}}</span></span>
+<span style="font-family: {{c.titleFont}}; font-size: {{c.titleSize}}; font-weight: 800; line-height: 1.22; letter-spacing: -.01em">{{c.title}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: {{c.muted}}">{{c.desc}}</span>
+<span style="margin-top: auto; padding-top: 6px; font-family: {{c.labelFont}}; font-size: 11px; color: {{c.muted}}">{{c.meta}}</span>
+</span>
+</a>
+</x-for>
+</div>
+</div>
+</div>

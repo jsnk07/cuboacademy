@@ -1,0 +1,10 @@
+---
+import View from '../../../views/Verify.astro';
+import registry from '../../../../public/data/registry.json';
+
+export function getStaticPaths() {
+  return registry.batches.flatMap((batch) => batch.records.map((record) => ({ params: { id: record.id } })));
+}
+const { id } = Astro.params;
+---
+<View lang="en" code={id} />

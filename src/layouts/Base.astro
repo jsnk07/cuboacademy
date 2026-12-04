@@ -1,0 +1,51 @@
+---
+import type { Lang } from '../i18n/index.ts';
+import { tr } from '../i18n/index.ts';
+import { url, asset, type Page } from '../lib/paths.ts';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  /** Extra path after the page (used by /verificar/<id>). */
+  extra?: string;
+  /** Page background, so overscroll matches the design. */
+  background?: string;
+}
+
+const { lang, page, title, extra = '', background = '#F4F3EF' } = Astro.props;
+const es = url('es', page, extra);
+const en = url('en', page, extra);
+const t = (s: string) => tr(lang, s);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t(title)}</title>
+<link rel="icon" href={asset('assets/cuboplus-cubo-blanco.png')}>
+<link rel="alternate" hreflang="es" href={es}>
+<link rel="alternate" hreflang="en" href={en}>
+<script is:inline define:vars={{ es, en, lang }}>
+  // Keep visitors in the language they chose last (set by the ES/EN switch and the classroom).
+  try {
+    const pref = localStorage.getItem('cuboLang');
+    if (pref && pref !== lang) location.replace((pref === 'en' ? en : es) + location.hash);
+  } catch (e) { /* storage unavailable */ }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Instrument+Serif:ital@1&family=Unbounded:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500&family=Caveat+Brush&family=Space+Grotesk:wght@500;700&family=Tektur:wght@700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style is:global define:vars={{ background }}>
+  body { margin: 0; background: var(--background); }
+  a { color: inherit; text-decoration: none; }
+  a:hover { opacity: .88; }
+  button { font: inherit; }
+  .sr-only { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<p role="note" style="margin: 0; padding: 10px 24px; background: #FFF4D6; color: #3B2F00; border-bottom: 1px solid #E8D9A8; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.5; letter-spacing: .04em; text-align: center"><strong>{t('PRUEBA DE CONCEPTO')}</strong> {t('· Sitio en desarrollo. El inicio de sesión, las constancias, los certificados y algunas fechas son de demostración.')}</p>
+<slot />
+</body>
+</html>

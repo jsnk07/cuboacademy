@@ -1,0 +1,59 @@
+---
+import type { Lang } from '../i18n/index.ts';
+import { tr } from '../i18n/index.ts';
+import { url, asset, type Page } from '../lib/paths.ts';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  extra?: string;
+  /** auth: sign-in buttons · user: dashboard link */
+  right?: 'auth' | 'user';
+  background?: string;
+  borderBottom?: string;
+  underline?: string;
+  avatar?: string;
+  avatarInk?: string;
+}
+
+const {
+  lang, page, extra = '', right = 'user',
+  background = '#0B0D12', borderBottom = 'none', underline = '#F4F3EF',
+  avatar = '#F4F3EF', avatarInk = '#0B0D12',
+} = Astro.props;
+const t = (s: string) => tr(lang, s);
+
+const nav: { label: string; href: string; current: boolean }[] = [
+  { label: 'Escuelas', href: url(lang, 'home', '#escuelas'), current: false },
+  { label: 'Cursos', href: url(lang, 'cursos'), current: page === 'cursos' || page === 'curso' },
+  { label: 'Aula abierta', href: url(lang, 'aula'), current: page === 'aula' },
+  { label: 'Cohorte 2027', href: url(lang, 'home', '#calendario'), current: false },
+  { label: 'Credenciales', href: url(lang, 'verificar'), current: page === 'verificar' || page === 'certificado' },
+];
+---
+<header style={`background: ${background}; color: #F4F3EF; border-bottom: ${borderBottom}`}>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px">
+    <a href={url(lang, 'home')} aria-label={t('CUBO+ Academy, inicio')} style="display: flex; align-items: center">
+      <img src={asset('assets/cuboplus-academy-blanco.png')} alt="CUBO+ Academy" style="height: 50px; width: auto">
+    </a>
+    <nav aria-label={t('Principal')} style="display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; font-weight: 500; flex: 1 1 auto">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.current ? 'page' : undefined} style={item.current ? `border-bottom: 2px solid ${underline}` : ''}>{t(item.label)}</a>
+      ))}
+    </nav>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <LangSwitch lang={lang} page={page} extra={extra} />
+      {right === 'auth' ? (
+        <>
+          <a href={url(lang, 'panel')} style="font-size: 15px; font-weight: 500; padding: 12px 6px">{t('Iniciar sesión')}</a>
+          <a href={url(lang, 'panel')} style="background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px">{t('Crear cuenta')}</a>
+        </>
+      ) : (
+        <a href={url(lang, 'panel')} aria-current={page === 'panel' ? 'page' : undefined} style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500">
+          <span aria-hidden="true" style={`width: 36px; height: 36px; border-radius: 50%; background: ${avatar}; color: ${avatarInk}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px`}>{t('TÚ')}</span>{t('Mi panel')}
+        </a>
+      )}
+    </div>
+  </div>
+</header>

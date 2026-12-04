@@ -1,0 +1,205 @@
+{
+  "note": "Demonstration data. Real certificates are added when each cohort graduates.",
+  "batches": [
+    {
+      "issuer": "ONBTC",
+      "program": "CUBO+",
+      "date": "2027-07-17",
+      "root": "9cf0bd3e5d8572e548953f69af2cc4544cc3a69001ddbe6ee5c24b44792f0f6f",
+      "anchor": {
+        "method": "OpenTimestamps",
+        "block": null
+      },
+      "records": [
+        {
+          "id": "CP-2027-0040",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ONBTC",
+            "fecha": "2027-07-17",
+            "id": "CP-2027-0040",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO+"
+          },
+          "hash": "3990b9c85b0a45b6c6955eb8e2c36a269b75ce7869a065a7327e18de947d68e0",
+          "proof": [
+            {
+              "side": 1,
+              "hash": "33a04405189fe94e44c6c8010c3e13324314bb4341b9e51eb30c1abe3d90d1aa"
+            },
+            {
+              "side": 1,
+              "hash": "32b78e6ad21c6cdd1ff0f088564d89ea422029954d54d5f2e3a0319fa443733c"
+            }
+          ]
+        },
+        {
+          "id": "CP-2027-0041",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ONBTC",
+            "fecha": "2027-07-17",
+            "id": "CP-2027-0041",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO+"
+          },
+          "hash": "33a04405189fe94e44c6c8010c3e13324314bb4341b9e51eb30c1abe3d90d1aa",
+          "proof": [
+            {
+              "side": 0,
+              "hash": "3990b9c85b0a45b6c6955eb8e2c36a269b75ce7869a065a7327e18de947d68e0"
+            },
+            {
+              "side": 1,
+              "hash": "32b78e6ad21c6cdd1ff0f088564d89ea422029954d54d5f2e3a0319fa443733c"
+            }
+          ]
+        },
+        {
+          "id": "CP-2027-0042",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ONBTC",
+            "fecha": "2027-07-17",
+            "id": "CP-2027-0042",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO+"
+          },
+          "hash": "f993331646b14b34fb303d7636ea9fdc20d7b236383e114bc40fe1cfc278ea0c",
+          "proof": [
+            {
+              "side": 1,
+              "hash": "a4dc5ada9a65b2f66bcbf44cc66c9d004c91d8dc3e2931ee8e121f24671f11a1"
+            },
+            {
+              "side": 0,
+              "hash": "25ae6f4fc105eb9bdbf4b4a6a793b918d1d68e07e729ffbb5d2966618f3d80cc"
+            }
+          ]
+        },
+        {
+          "id": "CP-2027-0043",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ONBTC",
+            "fecha": "2027-07-17",
+            "id": "CP-2027-0043",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO+"
+          },
+          "hash": "a4dc5ada9a65b2f66bcbf44cc66c9d004c91d8dc3e2931ee8e121f24671f11a1",
+          "proof": [
+            {
+              "side": 0,
+              "hash": "f993331646b14b34fb303d7636ea9fdc20d7b236383e114bc40fe1cfc278ea0c"
+            },
+            {
+              "side": 0,
+              "hash": "25ae6f4fc105eb9bdbf4b4a6a793b918d1d68e07e729ffbb5d2966618f3d80cc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "issuer": "ANIA",
+      "program": "CUBO_ai",
+      "date": "[fecha]",
+      "root": "5f7db50a2a5ef9ec252dafb7fc7c7e0ef7b004ce72f3ae7e1539484cc2d25787",
+      "anchor": {
+        "method": "OpenTimestamps",
+        "block": null
+      },
+      "records": [
+        {
+          "id": "CAI-2027-0016",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ANIA",
+            "fecha": "[fecha]",
+            "id": "CAI-2027-0016",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO_ai"
+          },
+          "hash": "61f38017d3c1b2fc9a2e7f043702b656af8989f1bf65bbe83dbefa1fdec5f031",
+          "proof": [
+            {
+              "side": 1,
+              "hash": "cba646f0544fcb933a5135c206185e0609117f2ba6c71476a468f4bd1344b1f0"
+            },
+            {
+              "side": 1,
+              "hash": "410081535912e18fbe5bd6d9ae70f86c7ed504f73b0d2d29670e6f72875e5589"
+            }
+          ]
+        },
+        {
+          "id": "CAI-2027-0017",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ANIA",
+            "fecha": "[fecha]",
+            "id": "CAI-2027-0017",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO_ai"
+          },
+          "hash": "cba646f0544fcb933a5135c206185e0609117f2ba6c71476a468f4bd1344b1f0",
+          "proof": [
+            {
+              "side": 0,
+              "hash": "61f38017d3c1b2fc9a2e7f043702b656af8989f1bf65bbe83dbefa1fdec5f031"
+            },
+            {
+              "side": 1,
+              "hash": "410081535912e18fbe5bd6d9ae70f86c7ed504f73b0d2d29670e6f72875e5589"
+            }
+          ]
+        },
+        {
+          "id": "CAI-2027-0018",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ANIA",
+            "fecha": "[fecha]",
+            "id": "CAI-2027-0018",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO_ai"
+          },
+          "hash": "b7bbcf6f15ec3cad85d4477230d176a6a6187af975ed04c70ea06329c48dd1c8",
+          "proof": [
+            {
+              "side": 1,
+              "hash": "179c9a477660793f9a04d932902c8d396ae6aa080d4a3b4471449b7a06ec00ed"
+            },
+            {
+              "side": 0,
+              "hash": "d5bb0d0d5905767d5ab53eb60a92d7e4b3fae3718033659e436e7570f5cf083d"
+            }
+          ]
+        },
+        {
+          "id": "CAI-2027-0019",
+          "fields": {
+            "cohorte": "2027",
+            "emisor": "ANIA",
+            "fecha": "[fecha]",
+            "id": "CAI-2027-0019",
+            "nombre": "[Nombre del estudiante]",
+            "programa": "CUBO_ai"
+          },
+          "hash": "179c9a477660793f9a04d932902c8d396ae6aa080d4a3b4471449b7a06ec00ed",
+          "proof": [
+            {
+              "side": 0,
+              "hash": "b7bbcf6f15ec3cad85d4477230d176a6a6187af975ed04c70ea06329c48dd1c8"
+            },
+            {
+              "side": 0,
+              "hash": "d5bb0d0d5905767d5ab53eb60a92d7e4b3fae3718033659e436e7570f5cf083d"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

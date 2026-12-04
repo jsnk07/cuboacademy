@@ -1,0 +1,27 @@
+{
+  "name": "cuboacademy",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "CUBO+ Academy: open academy for the CUBO+, CUBO_ai, CUBO_dc and CUBO_robotics programs of El Salvador",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:wasm": "sh cpp/build.sh",
+    "test": "node cpp/test.mjs && node scripts/check-data.ts",
+    "data:aula": "node scripts/build-aula.ts",
+    "data:quiz": "node scripts/build-quiz.ts",
+    "data:registry": "node scripts/build-registry.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.10",
+    "typescript": "^5.9.3"
+  }
+}

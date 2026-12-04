@@ -1,0 +1,28 @@
+---
+import type { Lang } from '../i18n/index.ts';
+import { url, type Page } from '../lib/paths.ts';
+
+interface Props { lang: Lang; page: Page; extra?: string; border?: string; on?: string; onInk?: string; off?: string }
+const { lang, page, extra = '', border = '#2A2E38', on = '#F4F3EF', onInk = '#0B0D12', off = '#A9ADB8' } = Astro.props;
+const items = [
+  { code: 'es' as const, label: 'ES' },
+  { code: 'en' as const, label: 'EN' },
+];
+---
+<div role="group" aria-label={lang === 'en' ? 'Language' : 'Idioma'} style={`display: flex; border: 1px solid ${border}; border-radius: 999px; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 12px`}>
+  {items.map((item) => (
+    <a
+      href={url(item.code, page, extra)}
+      hreflang={item.code}
+      lang={item.code}
+      data-lang={item.code}
+      aria-current={item.code === lang ? 'page' : undefined}
+      style={`display: flex; align-items: center; min-height: 36px; padding: 0 12px; background: ${item.code === lang ? on : 'transparent'}; color: ${item.code === lang ? onInk : off}`}
+    >{item.label}</a>
+  ))}
+</div>
+<script is:inline>
+  document.querySelectorAll('a[data-lang]').forEach((a) => a.addEventListener('click', () => {
+    try { localStorage.setItem('cuboLang', a.getAttribute('data-lang')); } catch (e) { /* storage unavailable */ }
+  }));
+</script>

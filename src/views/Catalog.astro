@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import type { Lang } from '../i18n/index.ts';
+import { prepareTemplate } from '../lib/template.ts';
+import raw from '../templates/cursos.html?raw';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tpl = prepareTemplate(raw, lang);
+---
+<Base lang={lang} page="cursos" title="CUBO+ Academy · Catálogo">
+  <Header lang={lang} page="cursos" />
+  <template id="tpl" set:html={tpl}></template>
+  <div id="app" data-lang={lang}></div>
+</Base>
+<script>
+  import { mount } from '../lib/render.ts';
+  import { CatalogView } from '../islands/catalog.ts';
+  import type { Lang } from '../i18n/index.ts';
+  const root = document.getElementById('app') as HTMLElement;
+  mount(new CatalogView({ lang: root.dataset.lang as Lang }), document.getElementById('tpl') as HTMLTemplateElement, root);
+</script>
