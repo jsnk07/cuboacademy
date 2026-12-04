@@ -22,7 +22,7 @@ El contenido es libre y gratuito. Iniciar sesión solo sirve para guardar el pro
 | `index.html` | Inicio: las cuatro escuelas, el recorrido, la Cohorte 2027 y la verificación |
 | `cursos.html` | Catálogo con filtros por escuela y nivel |
 | `curso.html` | Página de curso (ejemplo: CUBO+ F4 Lightning Network) |
-| `aula.html` | **Aula abierta**: las lecciones reales de F1–F5 de CUBO+ y CUBO_ai, DIY, autoevaluación y constancias de módulo, en español e inglés |
+| `aula.html` | **Aula abierta**: las lecciones reales de F1–F5 de CUBO+ y CUBO_ai, con una pregunta de opción múltiple al final de cada lección, DIY, autoevaluación de 5 preguntas (se aprueba con 4) y constancias de módulo, en español e inglés |
 | `panel.html` | Panel del estudiante: progreso y constancias |
 | `verificar.html` | Verificación de certificados con huella propia |
 | `certificado.html` | Diseño del certificado oficial (CUBO+ y CUBO_ai) |
@@ -48,6 +48,7 @@ Las constancias de módulo del Aula abierta reconocen estudio autónomo; no sust
 
 ```bash
 python3 tools/build_aula.py ../ assets/aula.json   # carpeta que contiene cubo-2027 y cubo_ai-2027
+python3 tools/build_quiz.py assets/aula.json        # agrega las preguntas de opción múltiple (tools/questions.py)
 python3 tools/build_site.py
 ```
 

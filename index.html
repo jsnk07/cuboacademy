@@ -11,7 +11,27 @@
 body{margin:0;background:#F4F3EF}
 a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 @keyframes rbGlow{0%,100%{opacity:.55}50%{opacity:.95}}
+@keyframes cpDraw{0%{stroke-dashoffset:300}60%,100%{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes drift{to{background-position:68px 0,-68px 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes bobT{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes arm{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-14deg)}}
+@keyframes wob{0%,100%{rotate:-5deg}50%{rotate:1deg}}
 .rbglow{animation:rbGlow 4s ease-in-out infinite}
+.cp-trace path{stroke-dasharray:300;animation:cpDraw 3.4s ease-in-out infinite alternate}
+.cp-node{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.cp-lattice{animation:drift 16s linear infinite}
+.ai-rays{animation:spin 70s linear infinite}
+.ai-cursor{animation:blink 1.1s steps(1) infinite}
+.bob{animation:bobT 3.2s ease-in-out infinite}.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}
+.wob{transform-origin:left center;animation:wob 2.8s ease-in-out infinite}
+.dc-led{animation:led 1.3s ease-in-out infinite}.dc-led.b{animation-delay:.65s}
+.dc-cube{animation:bobT 2.4s ease-in-out infinite}
+.rb-arm{transform-box:view-box;transform-origin:15px 18px;animation:arm 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -52,10 +72,10 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <p style="margin: 18px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #A9ADB8">Libre y gratuito · Inicia sesión solo para guardar tu progreso y tus constancias</p>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<a href="#cuboplus" style="display: flex; flex-direction: column; gap: 10px"><span style="aspect-ratio: 1; border-radius: 28px; background: #F7931A; display: flex; align-items: center; justify-content: center"><img src="assets/cuboplus-cubo-blanco.png" alt="" style="width: 46%; height: auto"></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px">CUBO+</span></a>
-<a href="#cuboai" style="display: flex; flex-direction: column; gap: 10px"><span style="aspect-ratio: 1; border-radius: 28px; background: #1F3FD8; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 72px; color: #FFFFFF">c<span style="color: #C8F560">_</span></span><span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 16px">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #3D86FF">_ai</span></span></a>
-<a href="#cubodc" style="display: flex; flex-direction: column; gap: 10px"><span style="aspect-ratio: 1; border-radius: 28px; background: #0C2716; display: flex; align-items: center; justify-content: center"><svg width="56%" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"></rect><rect x="4" y="44" width="56" height="14" rx="3"></rect><rect x="4" y="6" width="14" height="52" rx="3"></rect></g><circle cx="52" cy="13" r="2.6" fill="#28B24C"></circle><circle cx="52" cy="51" r="2.6" fill="#28B24C"></circle><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"></path><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"></path><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"></path></svg></span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 17px">CUBO<span style="color: #28B24C">_dc</span></span></a>
-<a href="#cuborobotics" style="display: flex; flex-direction: column; gap: 10px"><span style="aspect-ratio: 1; border-radius: 28px; background: #FFD60A; display: flex; align-items: center; justify-content: center"><svg width="56%" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#0D0C06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"></rect><path d="M15 52V24"></path><circle cx="15" cy="18" r="5.5"></circle><path d="M20.5 18H44"></path><path d="M44 18v6M35 24h18M35 24v5M53 24v5"></path></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFFBEA"></path><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#26220B"></path><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#0D0C06"></path></svg></span><span style="font-family: 'Tektur', sans-serif; font-weight: 800; font-size: 17px">CUBO<span style="font-family: 'Geist Mono', monospace; font-weight: 400; color: #FFEB85">_robotics</span></span></a>
+<a href="#cuboplus" style="display: flex; flex-direction: column; gap: 10px"><span class="bob" style="aspect-ratio: 1; border-radius: 28px; background: #F7931A; display: flex; align-items: center; justify-content: center"><img class="dc-cube" src="assets/cuboplus-cubo-blanco.png" alt="" style="width: 46%; height: auto"></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px">CUBO+</span></a>
+<a href="#cuboai" style="display: flex; flex-direction: column; gap: 10px"><span class="bob d1" style="aspect-ratio: 1; border-radius: 28px; background: #1F3FD8; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 72px; color: #FFFFFF">c<span class="ai-cursor" style="color: #C8F560">_</span></span><span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 16px">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #3D86FF">_ai</span></span></a>
+<a href="#cubodc" style="display: flex; flex-direction: column; gap: 10px"><span class="bob d2" style="aspect-ratio: 1; border-radius: 28px; background: #0C2716; display: flex; align-items: center; justify-content: center"><svg width="56%" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"></rect><rect x="4" y="44" width="56" height="14" rx="3"></rect><rect x="4" y="6" width="14" height="52" rx="3"></rect></g><circle class="dc-led" cx="52" cy="13" r="2.6" fill="#28B24C"></circle><circle class="dc-led b" cx="52" cy="51" r="2.6" fill="#28B24C"></circle><g class="dc-cube"><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"></path><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"></path><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"></path></g></svg></span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 17px">CUBO<span style="color: #28B24C">_dc</span></span></a>
+<a href="#cuborobotics" style="display: flex; flex-direction: column; gap: 10px"><span class="bob d3" style="aspect-ratio: 1; border-radius: 28px; background: #FFD60A; display: flex; align-items: center; justify-content: center"><svg width="56%" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#0D0C06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"></rect><path d="M15 52V24"></path><circle cx="15" cy="18" r="5.5"></circle></g><g class="rb-arm"><g fill="none" stroke="#0D0C06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 18H44"></path><path d="M44 18v6M35 24h18M35 24v5M53 24v5"></path></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFFBEA"></path><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#26220B"></path><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#0D0C06"></path></g></svg></span><span style="font-family: 'Tektur', sans-serif; font-weight: 800; font-size: 17px">CUBO<span style="font-family: 'Geist Mono', monospace; font-weight: 400; color: #FFEB85">_robotics</span></span></a>
 </div>
 </div>
 </section>
@@ -67,10 +87,12 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 20px">
 
-<article id="cuboplus" style="position: relative; overflow: hidden; border-radius: 20px; color: #F7EFE5; background-color: #0A1830; background-image: repeating-linear-gradient(30deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px), repeating-linear-gradient(150deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px); font-family: 'Plus Jakarta Sans', sans-serif; display: flex; flex-direction: column">
-<svg aria-hidden="true" width="220" height="90" viewBox="0 0 220 90" style="position: absolute; right: 24px; top: 34px"><path d="M14 74H90L130 26H196" fill="none" stroke="#F7931A" stroke-width="4" stroke-linejoin="round"></path><circle cx="14" cy="74" r="9" fill="#0A1830" stroke="#F7931A" stroke-width="4"></circle><circle cx="14" cy="74" r="3" fill="#F7931A"></circle><circle cx="204" cy="26" r="9" fill="#0A1830" stroke="#F7931A" stroke-width="4"></circle><circle cx="204" cy="26" r="3" fill="#F7931A"></circle></svg>
+<article id="cuboplus" class="cp-lattice" style="position: relative; overflow: hidden; border-radius: 20px; color: #F7EFE5; background-color: #0A1830; background-image: repeating-linear-gradient(30deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px), repeating-linear-gradient(150deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px); font-family: 'Plus Jakarta Sans', sans-serif; display: flex; flex-direction: column">
 <div style="position: relative; padding: 34px; display: flex; flex-direction: column; gap: 20px; flex: 1">
-<img src="assets/cuboplus-blanco.png" alt="CUBO+" style="height: 40px; width: auto; align-self: flex-start">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<img src="assets/cuboplus-blanco.png" alt="CUBO+" style="height: 40px; width: auto; flex: 0 0 auto">
+<svg class="cp-trace" aria-hidden="true" viewBox="0 0 220 90" style="flex: 0 1 200px; min-width: 0; height: auto"><path d="M14 74H90L130 26H196" fill="none" stroke="#F7931A" stroke-width="4" stroke-linejoin="round"></path><circle cx="14" cy="74" r="9" fill="#0A1830" stroke="#F7931A" stroke-width="4"></circle><circle class="cp-node" cx="14" cy="74" r="3" fill="#F7931A"></circle><circle cx="204" cy="26" r="9" fill="#0A1830" stroke="#F7931A" stroke-width="4"></circle><circle class="cp-node" cx="204" cy="26" r="3" fill="#F7931A"></circle></svg>
+</div>
 <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #FFB25B">Bitcoin y Lightning · Oficina Nacional de Bitcoin</p>
 <p style="margin: 0; font-weight: 800; font-size: 54px; line-height: .98; letter-spacing: -.04em">Learn it.<br>Build it.<br><span style="display: inline-block; margin-top: 6px; background: #F7931A; color: #0A1830; padding: 2px 16px 8px">Prove <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">it.</span></span></p>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D9D2C8; max-width: 460px">Formación en Bitcoin y Lightning de la Oficina Nacional de Bitcoin, desde 2023. Equipos mixtos de desarrolladores y estudiantes de negocios, proyectos reales y un jurado en el Demo Day.</p>
@@ -82,20 +104,21 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 </div>
 </article>
 
-<article id="cuboai" style="position: relative; overflow: hidden; border-radius: 20px; color: #FFFFFF; background: repeating-conic-gradient(from 0deg at 50% 115%, rgba(255,255,255,.07) 0 .6deg, transparent .6deg 11deg), #1F3FD8; font-family: 'Instrument Sans', sans-serif; display: flex; flex-direction: column">
+<article id="cuboai" style="position: relative; overflow: hidden; border-radius: 20px; color: #FFFFFF; background: #1F3FD8; font-family: 'Instrument Sans', sans-serif; display: flex; flex-direction: column">
+<span class="ai-rays" aria-hidden="true" style="position: absolute; left: 50%; top: 112%; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; background: repeating-conic-gradient(rgba(255,255,255,.08) 0 .6deg, transparent .6deg 11deg)"></span>
 <div style="position: relative; padding: 34px; display: flex; flex-direction: column; gap: 18px; flex: 1">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -.02em">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #9CC2FF">_ai</span></span>
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -.02em">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #9CC2FF"><span class="ai-cursor">_</span>ai</span></span>
 <span style="font-family: 'Martian Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #EEF3FB">Cohort 2027 · ANIA</span>
 </div>
-<p style="margin: 6px 0 -8px; font-family: 'Caveat Brush', cursive; font-size: 40px; line-height: 1; color: #C8F560; transform: rotate(-4deg); transform-origin: left">open call!</p>
+<p class="wob" style="margin: 6px 0 -8px; font-family: 'Caveat Brush', cursive; font-size: 40px; line-height: 1; color: #C8F560">open call!</p>
 <p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.02; letter-spacing: -.03em; text-transform: uppercase">Don’t just prompt.<br><span style="display: inline-block; margin-top: 8px; background: #FFFFFF; color: #1F3FD8; padding: 2px 14px 6px; box-shadow: 7px 7px 0 #070D1C">Build.</span></p>
 <p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: #E4EBFB; max-width: 470px">El programa de IA aplicada de ANIA: estudiantes y jóvenes profesionales aprenden a construir con agentes, RAG y MCP, y lo demuestran en proyectos reales ante un jurado. Cuatro meses, dos cohortes al año.</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'Martian Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase">
-<li style="background: #070D1C; color: #9CC2FF; border-radius: 999px; padding: 7px 13px; transform: rotate(-4deg)">Agents</li>
-<li style="border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 6px 13px; transform: rotate(3deg)">MCP</li>
-<li style="background: #C8F560; color: #070D1C; border-radius: 999px; padding: 7px 13px; transform: rotate(-2deg)">RAG</li>
-<li style="border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 6px 13px; transform: rotate(4deg)">Evals</li>
+<li class="bob" style="background: #070D1C; color: #9CC2FF; border-radius: 999px; padding: 7px 13px; rotate: -4deg">Agents</li>
+<li class="bob d1" style="border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 6px 13px; rotate: 3deg">MCP</li>
+<li class="bob d2" style="background: #C8F560; color: #070D1C; border-radius: 999px; padding: 7px 13px; rotate: -2deg">RAG</li>
+<li class="bob d3" style="border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 6px 13px; rotate: 4deg">Evals</li>
 </ul>
 <div style="margin-top: auto; padding: 10px 10px 10px 12px; background: #070D1C; border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <a href="cursos.html" style="background: #C8F560; color: #070D1C; font-family: 'Martian Mono', monospace; font-weight: 500; font-size: 12px; text-transform: uppercase; padding: 11px 16px; border-radius: 999px">Apply from Feb 1</a>
@@ -117,7 +140,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <div style="position: relative; padding: 32px; display: flex; flex-direction: column; gap: 16px; flex: 1">
 <p style="margin: 0; padding-right: 110px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #B6F54A">01 · Data centers · Vertical of CUBO_ai</p>
 <div style="display: flex; align-items: center; gap: 18px">
-<svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"></rect><rect x="4" y="44" width="56" height="14" rx="3"></rect><rect x="4" y="6" width="14" height="52" rx="3"></rect></g><circle cx="52" cy="13" r="2.6" fill="#28B24C"></circle><circle cx="52" cy="51" r="2.6" fill="#28B24C"></circle><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"></path><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"></path><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"></path></svg>
+<svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"></rect><rect x="4" y="44" width="56" height="14" rx="3"></rect><rect x="4" y="6" width="14" height="52" rx="3"></rect></g><circle class="dc-led" cx="52" cy="13" r="2.6" fill="#28B24C"></circle><circle class="dc-led b" cx="52" cy="51" r="2.6" fill="#28B24C"></circle><g class="dc-cube"><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"></path><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"></path><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"></path></g></svg>
 <div>
 <span style="display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 58px; line-height: .9; letter-spacing: -.03em">CUBO<span style="color: #28B24C">_dc</span></span>
 <span style="display: block; margin-top: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #28B24C">Data center technicians</span>
@@ -145,7 +168,7 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #E0B800">01 · Physical AI · Vertical of CUBO_ai</p>
 <div style="display: flex; align-items: center; gap: 14px">
 <span style="font-family: 'Tektur', sans-serif; font-weight: 800; font-size: 64px; line-height: .9">CUBO</span>
-<svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#FFFBEA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"></rect><path d="M15 52V24"></path><circle cx="15" cy="18" r="5.5"></circle><path d="M20.5 18H44"></path><path d="M44 18v6M35 24h18M35 24v5M53 24v5"></path></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFEB85"></path><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#FFD60A"></path><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#E0B800"></path></svg>
+<svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#FFFBEA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"></rect><path d="M15 52V24"></path><circle cx="15" cy="18" r="5.5"></circle></g><g class="rb-arm"><g fill="none" stroke="#FFFBEA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 18H44"></path><path d="M44 18v6M35 24h18M35 24v5M53 24v5"></path></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFEB85"></path><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#FFD60A"></path><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#E0B800"></path></g></svg>
 </div>
 <p style="margin: -2px 0 0; font-family: 'Geist Mono', monospace; font-size: 36px; line-height: 1; color: #FFEB85">_robotics</p>
 <p style="margin: 8px 0 0; font-family: 'Tektur', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; max-width: 360px">From first principles to <span style="color: #FFEB85">Physical AI.</span></p>

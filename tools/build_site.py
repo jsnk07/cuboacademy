@@ -21,7 +21,7 @@ PAGES = {
 
 # Design-canvas asset ids -> files in assets/
 ASSETS = {
-    '0d9b71c41570b7981a57b241396d258d': 'aula.json',
+    'e279331d60361f89b0907f50959d5a2d': 'aula.json',
     '36587c7c733672ae954b9d2cea0feef0': 'cuboplus-blanco.png',
     '463b660073325a23866088cccd44a7b6': 'ania.png',
     '4b139583123329ff88916c70db00d1e0': 'qr-cai.svg',
