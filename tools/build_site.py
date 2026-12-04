@@ -39,6 +39,8 @@ ASSETS = {
 def rewrite(text):
     text = re.sub(r'/_blob/([0-9a-f]+)', lambda m: 'assets/' + ASSETS[m.group(1)], text)
     for src, dst in PAGES.items():
+        text = text.replace(src + '#en', dst.replace('.html', '-en.html'))
+    for src, dst in PAGES.items():
         text = text.replace(src, dst)
     return text
 
@@ -67,49 +69,73 @@ def build(src, dst):
                 f'<script>\n{code}\nDCLite.mount(Component, "tpl", "app");\n</script>\n</body>\n</html>\n')
     else:
         page = head + body + '\n</body>\n</html>\n'
-    if src == 'Main.dc.html':
-        page = home_pages(page)
-    (ROOT / dst).write_text(page, encoding='utf-8')
+    if dst != 'aula.html':
+        es_page, en_page = bilingual(page, dst)
+        (ROOT / dst).write_text(es_page, encoding='utf-8')
+        (ROOT / dst.replace('.html', '-en.html')).write_text(en_page, encoding='utf-8')
+    else:
+        (ROOT / dst).write_text(page, encoding='utf-8')
     return dynamic
 
 
-TOGGLE = ('<button type="button" aria-pressed="true" style="background: #F4F3EF; color: #0B0D12; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">ES</button>\n'
-          '<button type="button" aria-pressed="false" style="background: transparent; color: #A9ADB8; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">EN</button>')
+HOME_TOGGLE = ('<button type="button" aria-pressed="true" style="background: #F4F3EF; color: #0B0D12; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">ES</button>\n'
+               '<button type="button" aria-pressed="false" style="background: transparent; color: #A9ADB8; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">EN</button>')
 ON = 'display: flex; align-items: center; background: #F4F3EF; color: #0B0D12; padding: 0 12px; min-height: 36px'
 OFF = 'display: flex; align-items: center; background: transparent; color: #A9ADB8; padding: 0 12px; min-height: 36px'
+LOCAL = ['index.html', 'cursos.html', 'curso.html', 'panel.html', 'verificar.html', 'certificado.html']
 
 
-def toggle(lang):
+def links(dst, lang):
+    en = dst.replace('.html', '-en.html')
     remember = "try{localStorage.setItem('cuboLang','%s')}catch(e){}"
-    es = f'<a href="index.html" hreflang="es" lang="es" onclick="{remember % "es"}"' + (' aria-current="page"' if lang == 'es' else '') + f' style="{ON if lang == "es" else OFF}">ES</a>'
-    en = f'<a href="index-en.html" hreflang="en" lang="en" onclick="{remember % "en"}"' + (' aria-current="page"' if lang == 'en' else '') + f' style="{ON if lang == "en" else OFF}">EN</a>'
-    return es + '\n' + en
+    a = f'<a href="{dst}" hreflang="es" lang="es" onclick="{remember % "es"}"' + (' aria-current="page"' if lang == 'es' else '') + f' style="{ON if lang == "es" else OFF}">ES</a>'
+    b = f'<a href="{en}" hreflang="en" lang="en" onclick="{remember % "en"}"' + (' aria-current="page"' if lang == 'en' else '') + f' style="{ON if lang == "en" else OFF}">EN</a>'
+    return a + '\n' + b
 
 
-def home_pages(page):
-    """Wire the ES/EN switch on the home page and write the English copy to index-en.html."""
-    from i18n_home import EN, TITLE
-    if TOGGLE not in page:
-        raise SystemExit('home page language switch not found')
-    es_page = page.replace(TOGGLE, toggle('es'))
+def switch(dst, lang):
+    """Language switch for pages whose header has none in the design."""
+    return ('<div role="group" aria-label="' + ('Language' if lang == 'en' else 'Idioma') + '" style="display: flex; border: 1px solid #3A3F4B; border-radius: 999px; overflow: hidden; '
+            'font-family: ui-monospace, Menlo, monospace; font-size: 12px">' + links(dst, lang) + '</div>\n')
+
+
+def follow_language(dst):
+    """Keep the visitor in the language they chose last (stored by the switches and the classroom)."""
+    es, en = dst, dst.replace('.html', '-en.html')
+    return ("<script>try{var l=localStorage.getItem('cuboLang'),e=/-en\\.html$/.test(location.pathname);"
+            f"if(l==='en'&&!e)location.replace('{en}'+location.hash);else if(l==='es'&&e)location.replace('{es}'+location.hash)}}catch(x){{}}</script>\n")
+
+
+def bilingual(page, dst):
+    from i18n import EN, TITLES
+    page = page.replace('</title>\n', '</title>\n' + follow_language(dst), 1)
+
+    def with_switch(p, lang):
+        if HOME_TOGGLE in p:
+            return p.replace(HOME_TOGGLE, links(dst, lang))
+        m = re.search(r'<header[^>]*>.*?</nav>\n', p, re.S)
+        return p[:m.end()] + switch(dst, lang) + p[m.end():] if m else p
 
     def text(m):
         raw = m.group(1)
         core = raw.strip()
-        if core in EN:
-            return '>' + raw.replace(core, EN[core]) + '<'
-        return m.group(0)
+        return '>' + raw.replace(core, EN[core]) + '<' if core in EN else m.group(0)
 
-    def attr(m):
-        return f'{m.group(1)}="{EN.get(m.group(2), m.group(2))}"'
-
-    en = page.replace(TOGGLE, toggle('en'))
-    en = re.sub(r'>([^<>]+)<', text, en)
-    en = re.sub(r'\b(alt|aria-label|placeholder)="([^"]+)"', attr, en)
+    es_page = with_switch(page, 'es')
+    en = with_switch(page, 'en')
+    head, sep, rest = en.partition('<body>')
+    code_at = rest.rfind('<script>\n')
+    markup, code = (rest[:code_at], rest[code_at:]) if code_at >= 0 and 'DCLite.mount' in rest[code_at:] else (rest, '')
+    markup = re.sub(r'>([^<>]+)<', text, markup)
+    markup = re.sub(r'\b(alt|aria-label|placeholder)="([^"]+)"', lambda m: f'{m.group(1)}="{EN.get(m.group(2), m.group(2))}"', markup)
+    for es_text in sorted(EN, key=len, reverse=True):
+        code = code.replace("'" + es_text + "'", "'" + EN[es_text].replace("'", "\\'") + "'")
+    en = head + sep + markup + code
+    for name in LOCAL:
+        en = re.sub(r'href="' + re.escape(name) + r'(#[^"]*)?"', lambda m: 'href="' + name.replace('.html', '-en.html') + (m.group(1) or '') + '"', en)
     en = en.replace('<html lang="es">', '<html lang="en">', 1)
-    en = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', en, count=1, flags=re.S)
-    (ROOT / 'index-en.html').write_text(en, encoding='utf-8')
-    return es_page
+    en = re.sub(r'<title>.*?</title>', f'<title>{TITLES.get(dst, "CUBO+ Academy")}</title>', en, count=1, flags=re.S)
+    return es_page, en
 
 
 if __name__ == '__main__':

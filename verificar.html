@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CUBO+ Academy · Verificar credencial</title>
+<script>try{var l=localStorage.getItem('cuboLang'),e=/-en\.html$/.test(location.pathname);if(l==='en'&&!e)location.replace('verificar-en.html'+location.hash);else if(l==='es'&&e)location.replace('verificar.html'+location.hash)}catch(x){}</script>
 <link rel="icon" href="assets/cuboplus-cubo-blanco.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=Instrument+Serif:ital@1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
@@ -24,6 +25,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 <a href="aula.html">Aula abierta</a>
 <a href="verificar.html" aria-current="page" style="border-bottom: 2px solid #F4F3EF">Credenciales</a>
 </nav>
+<div role="group" aria-label="Idioma" style="display: flex; border: 1px solid #3A3F4B; border-radius: 999px; overflow: hidden; font-family: ui-monospace, Menlo, monospace; font-size: 12px"><a href="verificar.html" hreflang="es" lang="es" onclick="try{localStorage.setItem('cuboLang','es')}catch(e){}" aria-current="page" style="display: flex; align-items: center; background: #F4F3EF; color: #0B0D12; padding: 0 12px; min-height: 36px">ES</a>
+<a href="verificar-en.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('cuboLang','en')}catch(e){}" style="display: flex; align-items: center; background: transparent; color: #A9ADB8; padding: 0 12px; min-height: 36px">EN</a></div>
 </div>
 </header>
 

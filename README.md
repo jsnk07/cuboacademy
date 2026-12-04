@@ -27,6 +27,8 @@ El contenido es libre y gratuito. Iniciar sesión solo sirve para guardar el pro
 | `verificar.html` | Verificación de certificados con huella propia |
 | `certificado.html` | Diseño del certificado oficial (CUBO+ y CUBO_ai) |
 
+Cada página tiene su versión en inglés (`index-en.html`, `cursos-en.html`, `curso-en.html`, `panel-en.html`, `verificar-en.html`, `certificado-en.html`); el Aula cambia de idioma dentro de la misma página. El selector ES/EN recuerda el idioma elegido y el sitio lo respeta al navegar. Las traducciones están en `tools/i18n.py`.
+
 ## Certificados verificables (sin terceros)
 
 1. **Huella:** SHA-256 de los datos del certificado en JSON canónico (claves ordenadas, sin espacios): `cohorte`, `emisor`, `fecha`, `id`, `nombre`, `programa`. Se imprime en el certificado junto con el código y un QR a `cuboplus.academy/verificar/<id>`.
