@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CUBO+ Academy · Catálogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=Instrument+Serif:ital@1&amp;family=Unbounded:wght@700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Martian+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=Tektur:wght@700;800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.9}
+</style>
+</helmet>
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 100vh">
+<header style="background: #0B0D12; color: #F4F3EF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<a href="Main.dc.html" aria-label="CUBO+ Academy, inicio" style="display: flex; align-items: center"><img src="/_blob/5bbd9f159ddf6a49e14056d0f834003a" alt="CUBO+ Academy" style="height: 50px; width: auto"></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500; flex: 1 1 auto">
+<a href="Main.dc.html#escuelas">Escuelas</a>
+<a href="Catalogo.dc.html" aria-current="page" style="border-bottom: 2px solid #F4F3EF">Cursos</a>
+<a href="Leccion.dc.html">Aula abierta</a>
+<a href="Main.dc.html#calendario">Cohorte 2027</a>
+<a href="Verificar.dc.html">Credenciales</a>
+</nav>
+<a href="Perfil.dc.html" style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #F4F3EF; color: #0B0D12; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">TÚ</span>Mi panel</a>
+</div>
+</header>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 96px">
+<p style="margin: 0 0 12px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #4B4F5A">Catálogo</p>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 76px; letter-spacing: -.04em; line-height: 1">Cursos</h1>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: #4B4F5A; max-width: 680px">Cada curso es un módulo de la guía del estudiante: lecciones, un DIY práctico y una autoevaluación. Inicia sesión para guardar tu avance.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin: 36px 0 28px; padding: 20px; background: #FFFFFF; border: 1px solid #E2E0DA; border-radius: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-esc" style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #4B4F5A">Escuela</span>
+<div role="group" aria-labelledby="f-esc" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{schools}}" as="s" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{s.pressed}}" disabled="{{s.disabled}}" onClick="{{s.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-family: {{s.font}}; font-size: 14px; font-weight: 700; cursor: pointer">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="f-niv" style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #4B4F5A">Nivel</span>
+<div role="group" aria-labelledby="f-niv" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{l.border}}; background: {{l.bg}}; color: {{l.fg}}; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{l.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<p style="margin: 0 0 18px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B4F5A">{{countLabel}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px">
+<sc-for list="{{courses}}" as="c" hint-placeholder-count="8">
+<a href="Curso.dc.html" style="background: {{c.bg}}; border: 1px solid {{c.line}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; color: {{c.ink}}; font-family: {{c.body}}">
+<span style="height: 6px; background: {{c.bar}}"></span>
+<span style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-family: {{c.labelFont}}; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase"><span style="color: {{c.accent}}">{{c.code}}</span><span style="color: {{c.muted}}">{{c.level}}</span></span>
+<span style="font-family: {{c.titleFont}}; font-size: {{c.titleSize}}; font-weight: 800; line-height: 1.22; letter-spacing: -.01em">{{c.title}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: {{c.muted}}">{{c.desc}}</span>
+<span style="margin-top: auto; padding-top: 6px; font-family: {{c.labelFont}}; font-size: 11px; color: {{c.muted}}">{{c.meta}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { school: 'all', level: 'all' }; }
+  renderVals() {
+    const P = { s: 'cubo', bg: '#F7EFE5', line: '#E6D9C6', ink: '#0A1830', bar: '#F7931A', accent: '#B3430B', muted: '#3A4660', body: "'Plus Jakarta Sans', sans-serif", titleFont: "'Plus Jakarta Sans', sans-serif", titleSize: '20px', labelFont: "'Plus Jakarta Sans', sans-serif" };
+    const A = { s: 'ai', bg: '#EEF3FB', line: '#D3DEF4', ink: '#070D1C', bar: '#1F3FD8', accent: '#1F3FD8', muted: '#3F4659', body: "'Instrument Sans', sans-serif", titleFont: "'Unbounded', sans-serif", titleSize: '17px', labelFont: "'Martian Mono', monospace" };
+    const all = [
+      [P, 'CUBO+ · F1', 'Inicia aquí', 'start', 'Introducción y cursos preparatorios', 'Por qué Bitcoin, cómo es, cómo funciona, cómo mejora y sus mitos comunes.', '6 lecciones · autoevaluación'],
+      [P, 'CUBO+ · F2', 'Principiante', 'beg', 'Fundamentos de Bitcoin', 'Mentalidad de seguridad, software libre, criptografía, gobernanza y minería.', '5 lecciones · DIY'],
+      [P, 'CUBO+ · F3', 'Intermedio', 'int', 'Conceptos de Capa 1', 'Componentes del nodo, estructuras de datos e implementaciones.', '3 lecciones · DIY con Docker'],
+      [P, 'CUBO+ · F4', 'Intermedio', 'int', 'Lightning Network', 'Canales de pago, enrutamiento atómico, BOLTs y clientes principales.', '4 lecciones · DIY con Polar'],
+      [P, 'CUBO+ · F5', 'Avanzado', 'adv', 'Desafíos de Lightning Network', 'Liquidez, rutas y privacidad; LNbits, extensiones y aplicaciones.', '3 lecciones · DIY con LNbits'],
+      [P, 'CUBO+ · Sprint', 'Proyecto', 'proj', 'Rumbo al Build Sprint', 'Git en equipo, del problema a la oportunidad, validación y defensa individual.', '7 lecciones · plantillas'],
+      [P, 'CUBO+ · Bootcamp', 'Proyecto', 'proj', 'Rumbo al Technical Bootcamp', 'La semana, tracks y roles, tu entorno de hackathon y el pitch de 15 minutos.', '6 lecciones'],
+      [A, 'CUBO_ai · F1', 'Inicia aquí', 'start', 'Visión de la IA y pensamiento estructurado', 'Sistemas inteligentes, límites de los modelos, causa raíz y filosofía del constructor.', '5 lecciones · autoevaluación'],
+      [A, 'CUBO_ai · F2', 'Principiante', 'beg', 'Diseño de instrucciones y verificación', 'Instrucciones efectivas, auditoría de respuestas, sesgos e ideación asistida.', '3 lecciones · DIY de dos rutas'],
+      [A, 'CUBO_ai · F3', 'Principiante', 'beg', 'Ética, datos y uso responsable', 'Responsabilidad, información confidencial y supervisión humana.', '3 lecciones · DIY de dos rutas'],
+      [A, 'CUBO_ai · F4', 'Intermedio', 'int', 'Datos, Machine Learning y visión', 'Datos como sistema, ML desde principios básicos y redes neuronales.', '3 lecciones · DIY con Jupyter'],
+      [A, 'CUBO_ai · F5', 'Avanzado', 'adv', 'Modelos de lenguaje, agentes y MCP', 'LLMs, RAG, agentes, MCP, escalabilidad e IA soberana.', '5 lecciones · Docker + Ollama'],
+      [A, 'CUBO_ai · Challenge', 'Proyecto', 'proj', 'Rumbo a The AI Challenge', 'Equipos de 4, repositorio, evaluar un sistema de IA y defensa individual.', '7 lecciones · plantillas'],
+      [A, 'CUBO_ai · Bootcamp', 'Proyecto', 'proj', 'Rumbo al Bootcamp técnico', 'Líneas de proyecto, roles, entorno de hackathon y pitch de 15 minutos.', '6 lecciones']
+    ];
+    const st = this.state;
+    const neutral = (on) => on ? { bg: '#0B0D12', fg: '#F4F3EF', border: '#0B0D12' } : { bg: '#FFFFFF', fg: '#0B0D12', border: '#C9C7C0' };
+    const brand = {
+      all: { on: { bg: '#0B0D12', fg: '#F4F3EF', border: '#0B0D12' }, off: { bg: '#FFFFFF', fg: '#0B0D12', border: '#C9C7C0' }, font: "'Geist', sans-serif" },
+      cubo: { on: { bg: '#F7931A', fg: '#0A1830', border: '#F7931A' }, off: { bg: '#FFFFFF', fg: '#0A1830', border: '#F7931A' }, font: "'Plus Jakarta Sans', sans-serif" },
+      ai: { on: { bg: '#1F3FD8', fg: '#FFFFFF', border: '#1F3FD8' }, off: { bg: '#FFFFFF', fg: '#1F3FD8', border: '#1F3FD8' }, font: "'Unbounded', sans-serif" },
+      dc: { on: null, off: { bg: '#0C2716', fg: '#B6F54A', border: '#0C2716' }, font: "'Space Grotesk', sans-serif" },
+      rb: { on: null, off: { bg: '#0D0C06', fg: '#FFD60A', border: '#0D0C06' }, font: "'Tektur', sans-serif" }
+    };
+    const schools = [['all', 'Todas'], ['cubo', 'CUBO+'], ['ai', 'CUBO_ai'], ['dc', 'CUBO_dc · pronto'], ['rb', 'CUBO_robotics · pronto']].map(([id, label]) => {
+      const b = brand[id], soon = id === 'dc' || id === 'rb', on = st.school === id;
+      return { label, ...(on && b.on ? b.on : b.off), font: b.font, disabled: soon, pressed: on ? 'true' : 'false', pick: () => this.setState({ school: id }) };
+    });
+    const levels = [['all', 'Todos'], ['start', 'Inicia aquí'], ['beg', 'Principiante'], ['int', 'Intermedio'], ['adv', 'Avanzado'], ['proj', 'Proyecto']].map(([id, label]) => ({ label, ...neutral(st.level === id), pressed: st.level === id ? 'true' : 'false', pick: () => this.setState({ level: id }) }));
+    const courses = all.filter(r => (st.school === 'all' || r[0].s === st.school) && (st.level === 'all' || r[3] === st.level))
+      .map(r => ({ ...r[0], code: r[1], level: r[2], title: r[4], desc: r[5], meta: r[6] }));
+    return { schools, levels, courses, countLabel: courses.length + (courses.length === 1 ? ' curso' : ' cursos') };
+  }
+}
+</script>
+</body>
+</html>
