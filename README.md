@@ -1,5 +1,9 @@
 # CUBO+ Academy · cuboplus.academy
 
+> **Prueba de concepto.** Este sitio es un prototipo en desarrollo: el inicio de sesión, las constancias, los certificados y algunas fechas son de demostración.
+>
+> Sitio publicado: https://jsnk07.github.io/cuboacademy/
+
 Academia abierta de los programas CUBO de El Salvador, al estilo de Plan ₿ Academy:
 
 | Escuela | Tema | Institución | Contacto |
