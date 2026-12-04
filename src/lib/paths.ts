@@ -8,6 +8,7 @@ export const PAGES = {
   panel: 'panel/',
   verificar: 'verificar/',
   certificado: 'certificado/',
+  eventos: 'eventos/',
 } as const;
 
 export type Page = keyof typeof PAGES;

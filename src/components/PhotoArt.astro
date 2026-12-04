@@ -1,0 +1,28 @@
+---
+import { asset } from '../lib/paths.ts';
+
+interface Props {
+  /** File in public/assets/eventos. */
+  file: string;
+  alt: string;
+  art: 'cuboplus' | 'cuboai' | 'robotics';
+  /** CSS aspect-ratio, e.g. "16 / 10". */
+  ratio?: string;
+  /** Focal point of the photo for cropping, "x% y%". */
+  focus?: string;
+  radius?: string;
+}
+const { file, alt, art, ratio = '16 / 10', focus = '50% 40%', radius = '0' } = Astro.props;
+const src = asset(`assets/eventos/${file}`);
+---
+<canvas
+  data-art={art}
+  data-src={src}
+  data-focus={focus}
+  role="img"
+  aria-label={alt}
+  style={`display: block; width: 100%; aspect-ratio: ${ratio}; border-radius: ${radius}; cursor: crosshair; touch-action: pan-y`}
+><img src={src} alt={alt} style="width: 100%; height: 100%; object-fit: cover"></canvas>
+<script>
+  import '../islands/photoArt.ts';
+</script>

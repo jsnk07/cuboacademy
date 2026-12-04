@@ -2,6 +2,7 @@
 import type { Lang } from '../i18n/index.ts';
 import { tr } from '../i18n/index.ts';
 import { url, asset, type Page } from '../lib/paths.ts';
+import Intro from '../components/Intro.astro';
 
 interface Props {
   lang: Lang;
@@ -45,6 +46,7 @@ const t = (s: string) => tr(lang, s);
 </style>
 </head>
 <body>
+<Intro />
 <p role="note" style="margin: 0; padding: 10px 24px; background: #FFF4D6; color: #3B2F00; border-bottom: 1px solid #E8D9A8; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.5; letter-spacing: .04em; text-align: center"><strong>{t('PRUEBA DE CONCEPTO')}</strong> {t('· Sitio en desarrollo. El inicio de sesión, las constancias, los certificados y algunas fechas son de demostración.')}</p>
 <slot />
 </body>

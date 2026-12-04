@@ -20,12 +20,15 @@ El contenido es libre y gratuito. Iniciar sesión solo sirve para guardar el pro
 - **[Astro](https://astro.build) + TypeScript** para el sitio: páginas estáticas en español (`/`) e inglés (`/en/`).
 - **C++ compilado a WebAssembly** para verificar certificados en el navegador: SHA-256 y pruebas de Merkle (`cpp/verify.cpp` → `public/verify.wasm`), sin dependencias.
 - Las vistas interactivas (catálogo, Aula abierta, verificación) usan un renderizador propio de plantillas (`src/lib/render.ts`).
+- Las fotos de clases y hackatones se redibujan en un `<canvas>` con el estilo de cada escuela (`src/islands/photoArt.ts`): puntos naranja para CUBO+, matriz de píxeles para CUBO_ai y líneas amarillas para la robótica. Al pasar el cursor, una lupa muestra la foto original.
+- Al abrir el sitio, una animación presenta el logo de CUBO+ Academy (una vez por visita; se omite con movimiento reducido).
 
 ## Páginas
 
 | Ruta | Qué es |
 |---|---|
-| `/` | Inicio: las cuatro escuelas, el recorrido, la Cohorte 2027 y la verificación |
+| `/` | Inicio: una sección por programa (qué es, qué aprendes, cómo es el programa), el recorrido, hackatones recientes, la Cohorte 2027 y la verificación |
+| `/eventos/` | Clases y hackatones de CUBO+ y CUBO_ai (2025–2026); los datos están en `src/data/eventos.ts` |
 | `/cursos/` | Catálogo con filtros por escuela y nivel |
 | `/curso/` | Página de curso (ejemplo: CUBO+ F4 Lightning Network) |
 | `/aula/` | **Aula abierta**: lecciones de F1–F5 de CUBO+ y CUBO_ai, pregunta de opción múltiple al final de cada lección, DIY, autoevaluación de 5 preguntas (se aprueba con 4) y constancias de módulo |
@@ -41,10 +44,11 @@ Cada ruta existe también en inglés bajo `/en/`. El selector ES/EN recuerda el 
 src/
   pages/          rutas en español; pages/en/ en inglés
   views/          una vista por página (recibe el idioma)
-  components/     encabezado y selector de idioma
+  components/     encabezado, selector de idioma, animación de entrada y fotos en canvas
+  data/           clases y hackatones
   layouts/        plantilla base
   templates/      marcado de las vistas interactivas
-  islands/        lógica de las vistas interactivas (catálogo, aula, verificación)
+  islands/        lógica de las vistas interactivas (catálogo, aula, verificación, fotos)
   lib/            rutas, renderizador, verificador (WebAssembly)
   i18n/           textos en inglés
 cpp/              verificador en C++, script de compilación y pruebas

@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PhotoArt from '../components/PhotoArt.astro';
+import { type Lang } from '../i18n/index.ts';
+import { url, asset } from '../lib/paths.ts';
+import { EVENTOS, KIND, fecha, bySchool, hackathons, type Evento } from '../data/eventos.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (es: string, en: string) => (lang === 'en' ? en : es);
+const d = (e: Evento) => (lang === 'en' ? e.en : e.es);
+
+const hacks = hackathons();
+const demo = EVENTOS.find((e) => e.id === 'game-studio-demo')!;
+const timeline = (s: 'cuboplus' | 'cuboai') =>
+  bySchool(s).filter((e) => e.kind !== 'hackathon' && e.id !== 'game-studio-demo');
+const years = (list: Evento[]) => [...new Set(list.map((e) => e.start.slice(0, 4)))];
+
+const count = (k: Evento['kind']) => EVENTOS.filter((e) => e.kind === k).length;
+const stats = [
+  { n: count('hackathon'), es: 'hackatones', en: 'hackathons' },
+  { n: count('bootcamp'), es: 'bootcamps', en: 'bootcamps' },
+  { n: count('taller') + count('clase'), es: 'talleres y clases', en: 'workshops and classes' },
+];
+const sara = EVENTOS.find((e) => e.id === 'sara-1')!;
+const proj = EVENTOS.find((e) => e.id === 'project-presentation')!;
+---
+<Base lang={lang} page="eventos" title="CUBO+ Academy · Clases y hackatones" background="#F4F3EF">
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #0B0D12; background: #F4F3EF">
+
+<Header lang={lang} page="eventos" right="auth" />
+
+<section class="ev-hero">
+  <div class="ev-wrap">
+    <p class="ev-eyebrow">{L('Archivo · cohortes 2025 y 2026', 'Archive · 2025 and 2026 cohorts')}</p>
+    <h1>{L('Clases y', 'Classes &')} <span>{L('hackatones', 'hackathons')}</span></h1>
+    <p class="ev-lead">{L(
+      'Lo que pasó en las aulas de CUBO+ y CUBO_ai: hackatones, bootcamps, talleres y clases magistrales con quienes construyen Bitcoin y la inteligencia artificial.',
+      'What happened in the CUBO+ and CUBO_ai classrooms: hackathons, bootcamps, workshops and masterclasses with the people who build Bitcoin and artificial intelligence.'
+    )}</p>
+    <dl class="ev-stats">
+      {stats.map((s) => <div><dt>{s.n}</dt><dd>{L(s.es, s.en)}</dd></div>)}
+    </dl>
+    <nav class="ev-jump" aria-label={L('En esta página', 'On this page')}>
+      <a href="#hackatones">{L('Hackatones', 'Hackathons')}</a>
+      <a href="#cuboplus">CUBO+</a>
+      <a href="#cuboai">CUBO_ai</a>
+    </nav>
+  </div>
+</section>
+
+<section id="hackatones" class="ev-wrap ev-hacks">
+  <h2>{L('Hackatones', 'Hackathons')}</h2>
+  <p class="ev-note">{L('Pasa el cursor sobre una imagen para ver la foto original.', 'Hover over an image to see the original photo.')}</p>
+  {hacks.map((e) => (
+    <article class={`ev-hack ${e.school}`} id={e.id}>
+      <div class="ev-hack-meta">
+        <span class="ev-date">{fecha(e, lang)}</span>
+        <span class={`ev-school ${e.school}`}>{e.school === 'cuboplus' ? 'CUBO+ · ONBTC' : 'CUBO_ai · ANIA'}</span>
+      </div>
+      <div class="ev-hack-body">
+        <h3>{e.title}</h3>
+        <p>{d(e)}</p>
+        {e.tags && <ul class="ev-tags">{e.tags.map((t) => <li>{t}</li>)}</ul>}
+        {e.photo && (
+          <div class="ev-hack-art">
+            <figure class="wide">
+              <PhotoArt file={e.photo.file} alt={L(e.photo.es, e.photo.en)} art="cuboai" ratio="16 / 9" focus="60% 40%" radius="14px" />
+              <figcaption>{L('Día 1 · los equipos construyen', 'Day 1 · teams build')}</figcaption>
+            </figure>
+            {e.id === 'game-studio' && demo.photo && (
+              <figure>
+                <PhotoArt file={demo.photo.file} alt={L(demo.photo.es, demo.photo.en)} art="cuboai" ratio="16 / 9" focus="45% 45%" radius="14px" />
+                <figcaption>{L('Día 2 · ', 'Day 2 · ')}{d(demo)}</figcaption>
+              </figure>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+
+<section id="cuboplus" class="ev-school-sec cp">
+  <div class="ev-wrap ev-split">
+    <aside>
+      <img src={asset('assets/cuboplus-blanco.png')} alt="CUBO+" style="height: 38px; width: auto">
+      <p class="ev-school-tag">{L('Bitcoin y Lightning · Oficina Nacional de Bitcoin', 'Bitcoin and Lightning · National Bitcoin Office')}</p>
+      <figure>
+        <PhotoArt file={proj.photo!.file} alt={L(proj.photo!.es, proj.photo!.en)} art="cuboplus" ratio="4 / 5" focus="50% 30%" />
+        <figcaption>{proj.title} · {fecha(proj, lang)}</figcaption>
+      </figure>
+    </aside>
+    <div>
+      <h2>{L('Clases de CUBO+', 'CUBO+ classes')}</h2>
+      {years(timeline('cuboplus')).map((y) => (
+        <>
+          <p class="ev-year">{y}</p>
+          <ol class="ev-list">
+            {timeline('cuboplus').filter((e) => e.start.startsWith(y)).map((e) => (
+              <li>
+                <span class="ev-date">{fecha(e, lang)}</span>
+                <div>
+                  <span class="ev-kind">{L(KIND[e.kind].es, KIND[e.kind].en)}</span>
+                  <h3>{e.title}</h3>
+                  {e.by && <p class="ev-by">{e.by}</p>}
+                  <p>{d(e)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="cuboai" class="ev-school-sec ai">
+  <div class="ev-wrap ev-split">
+    <aside>
+      <span class="ai-mark">CUBO<span>_ai</span></span>
+      <p class="ev-school-tag">{L('Inteligencia artificial aplicada · ANIA', 'Applied artificial intelligence · ANIA')}</p>
+      <figure>
+        <PhotoArt file={sara.photo!.file} alt={L(sara.photo!.es, sara.photo!.en)} art="robotics" ratio="4 / 5" focus="50% 62%" />
+        <figcaption>{L('Workshop en SARA Robotics con el Dr. Manuel Cardona, antesala de CUBO_robotics', 'Workshop at SARA Robotics with Dr. Manuel Cardona, a first look at CUBO_robotics')}</figcaption>
+      </figure>
+    </aside>
+    <div>
+      <h2>{L('Clases de CUBO_ai', 'CUBO_ai classes')}</h2>
+      {years(timeline('cuboai')).map((y) => (
+        <>
+          <p class="ev-year">{y}</p>
+          <ol class="ev-list">
+            {timeline('cuboai').filter((e) => e.start.startsWith(y)).map((e) => (
+              <li>
+                <span class="ev-date">{fecha(e, lang)}</span>
+                <div>
+                  <span class="ev-kind">{L(KIND[e.kind].es, KIND[e.kind].en)}</span>
+                  <h3>{e.title}</h3>
+                  {e.by && <p class="ev-by">{e.by}</p>}
+                  <p>{d(e)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="ev-wrap ev-cta">
+  <h2>{L('La próxima cohorte empieza en 2027', 'The next cohort starts in 2027')}</h2>
+  <p>{L('Las convocatorias de CUBO+ y CUBO_ai abren el 1 de febrero.', 'Applications for CUBO+ and CUBO_ai open on February 1.')}</p>
+  <div>
+    <a href={url(lang, 'home', '#calendario')} class="ev-btn">{L('Ver fechas de la Cohorte 2027', 'See the 2027 Cohort dates')}</a>
+    <a href={url(lang, 'aula')} class="ev-link">{L('Empezar en el Aula abierta →', 'Start in the Open classroom →')}</a>
+  </div>
+</section>
+
+</div>
+</Base>
+
+<style is:global>
+  .ev-wrap { max-width: 1280px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+  .ev-hero { background: #0B0D12; color: #F4F3EF; border-top: 1px solid #1C1F27; }
+  .ev-hero .ev-wrap { padding-top: 72px; padding-bottom: 72px; }
+  .ev-eyebrow { margin: 0 0 18px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #A9ADB8; }
+  .ev-hero h1 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(46px, 7vw, 96px); line-height: .98; letter-spacing: -.035em; }
+  .ev-hero h1 span { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #C8F560; }
+  .ev-lead { margin: 24px 0 0; max-width: 680px; font-size: 19px; line-height: 1.55; color: #C9CCD4; }
+  .ev-stats { display: flex; flex-wrap: wrap; gap: 14px 48px; margin: 40px 0 0; }
+  .ev-stats div { display: flex; flex-direction: column; gap: 4px; }
+  .ev-stats dt { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 48px; line-height: 1; }
+  .ev-stats dd { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #A9ADB8; }
+  .ev-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+  .ev-jump a { border: 1px solid #3A3F4B; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; }
+
+  .ev-hacks { padding-top: 88px; padding-bottom: 40px; }
+  .ev-hacks > h2, .ev-split h2, .ev-cta h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.03em; line-height: 1; }
+  .ev-note { margin: 12px 0 28px; font-size: 15px; color: #4B4F5A; }
+  .ev-hack { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 40px; padding: 36px 0; border-top: 1px solid #D9D6CE; }
+  .ev-hack-meta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .ev-date { font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .ev-school { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; padding: 6px 10px; border-radius: 999px; }
+  .ev-school.cuboplus { background: #0A1830; color: #FFB25B; }
+  .ev-school.cuboai { background: #1F3FD8; color: #FFFFFF; }
+  .ev-hack h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.1; }
+  .ev-hack.cuboai h3 { font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: -.01em; }
+  .ev-hack-body > p { margin: 12px 0 0; max-width: 720px; font-size: 17px; line-height: 1.6; color: #2E323B; }
+  .ev-tags { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ev-tags li { font-family: 'Geist Mono', monospace; font-size: 12px; border: 1px solid #B9B5AB; border-radius: 999px; padding: 5px 11px; }
+  .ev-hack-art { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-top: 26px; align-items: start; }
+  .ev-hack-art figure, .ev-split figure { margin: 0; }
+  .ev-hack-art figcaption, .ev-split figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: #4B4F5A; }
+
+  .ev-school-sec { padding: 88px 0; }
+  .ev-school-sec.cp { color: #F7EFE5; background-color: #0A1830; background-image: repeating-linear-gradient(30deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px), repeating-linear-gradient(150deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px); }
+  .ev-school-sec.ai { color: #FFFFFF; background: #1F3FD8; font-family: 'Instrument Sans', sans-serif; }
+  .ev-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+  .ev-split aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .ev-split figcaption { color: inherit; opacity: .8; }
+  .ev-school-tag { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .cp .ev-school-tag { color: #FFB25B; }
+  .ai .ev-school-tag { color: #C8F560; }
+  .ai-mark { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 36px; }
+  .ai-mark span { font-family: 'Martian Mono', monospace; font-weight: 500; color: #9CC2FF; }
+  .ai .ev-split h2 { font-family: 'Unbounded', sans-serif; font-weight: 800; letter-spacing: -.02em; }
+  .ev-year { margin: 36px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: .2em; }
+  .cp .ev-year { color: #F7931A; }
+  .ai .ev-year { color: #C8F560; }
+  .ev-list { margin: 10px 0 0; padding: 0; list-style: none; }
+  .ev-list li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 24px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .ev-list h3 { margin: 6px 0 0; font-size: 20px; line-height: 1.25; font-weight: 700; }
+  .cp .ev-list h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+  .ev-list p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; opacity: .86; }
+  .ev-list .ev-by { margin-top: 2px; font-weight: 600; opacity: 1; }
+  .cp .ev-by { color: #FFB25B; }
+  .ai .ev-by { color: #C8F560; }
+  .ev-kind { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+
+  .ev-cta { padding-top: 88px; padding-bottom: 96px; }
+  .ev-cta p { margin: 14px 0 0; font-size: 18px; color: #4B4F5A; }
+  .ev-cta > div { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 26px; }
+  .ev-btn { background: #0B0D12; color: #F4F3EF; font-weight: 600; padding: 15px 22px; border-radius: 12px; }
+  .ev-link { font-weight: 600; border-bottom: 2px solid #0B0D12; padding-bottom: 2px; }
+
+  @media (max-width: 860px) {
+    .ev-hack { grid-template-columns: 1fr; }
+    .ev-hack-meta { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .ev-hack-art { grid-template-columns: 1fr; }
+    .ev-split { grid-template-columns: 1fr; gap: 36px; }
+    .ev-split aside { position: static; }
+    .ev-split aside figure { max-width: 420px; }
+    .ev-list li { grid-template-columns: 1fr; }
+  }
+</style>

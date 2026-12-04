@@ -24,6 +24,8 @@ export const EN: Record<string, string> = {
   "Enlace copiado": "Link copied",
   "Copiar enlace": "Copy link",
   "CUBO+ Academy · Inicio": "CUBO+ Academy · Home",
+  "CUBO+ Academy · Clases y hackatones": "CUBO+ Academy · Classes and hackathons",
+  "Clases y hackatones": "Classes & hackathons",
   "CUBO+ Academy · Catálogo": "CUBO+ Academy · Courses",
   "CUBO+ Academy · Mi panel": "CUBO+ Academy · My dashboard",
   "CUBO+ Academy · Verificar credencial": "CUBO+ Academy · Verify a credential",
