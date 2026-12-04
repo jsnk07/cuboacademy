@@ -5,6 +5,8 @@ and run on assets/dc-lite.js. Run from the repository root: python3 tools/build_
 """
 import re
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 DESIGN = ROOT / 'design'
@@ -65,8 +67,49 @@ def build(src, dst):
                 f'<script>\n{code}\nDCLite.mount(Component, "tpl", "app");\n</script>\n</body>\n</html>\n')
     else:
         page = head + body + '\n</body>\n</html>\n'
+    if src == 'Main.dc.html':
+        page = home_pages(page)
     (ROOT / dst).write_text(page, encoding='utf-8')
     return dynamic
+
+
+TOGGLE = ('<button type="button" aria-pressed="true" style="background: #F4F3EF; color: #0B0D12; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">ES</button>\n'
+          '<button type="button" aria-pressed="false" style="background: transparent; color: #A9ADB8; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">EN</button>')
+ON = 'display: flex; align-items: center; background: #F4F3EF; color: #0B0D12; padding: 0 12px; min-height: 36px'
+OFF = 'display: flex; align-items: center; background: transparent; color: #A9ADB8; padding: 0 12px; min-height: 36px'
+
+
+def toggle(lang):
+    remember = "try{localStorage.setItem('cuboLang','%s')}catch(e){}"
+    es = f'<a href="index.html" hreflang="es" lang="es" onclick="{remember % "es"}"' + (' aria-current="page"' if lang == 'es' else '') + f' style="{ON if lang == "es" else OFF}">ES</a>'
+    en = f'<a href="index-en.html" hreflang="en" lang="en" onclick="{remember % "en"}"' + (' aria-current="page"' if lang == 'en' else '') + f' style="{ON if lang == "en" else OFF}">EN</a>'
+    return es + '\n' + en
+
+
+def home_pages(page):
+    """Wire the ES/EN switch on the home page and write the English copy to index-en.html."""
+    from i18n_home import EN, TITLE
+    if TOGGLE not in page:
+        raise SystemExit('home page language switch not found')
+    es_page = page.replace(TOGGLE, toggle('es'))
+
+    def text(m):
+        raw = m.group(1)
+        core = raw.strip()
+        if core in EN:
+            return '>' + raw.replace(core, EN[core]) + '<'
+        return m.group(0)
+
+    def attr(m):
+        return f'{m.group(1)}="{EN.get(m.group(2), m.group(2))}"'
+
+    en = page.replace(TOGGLE, toggle('en'))
+    en = re.sub(r'>([^<>]+)<', text, en)
+    en = re.sub(r'\b(alt|aria-label|placeholder)="([^"]+)"', attr, en)
+    en = en.replace('<html lang="es">', '<html lang="en">', 1)
+    en = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', en, count=1, flags=re.S)
+    (ROOT / 'index-en.html').write_text(en, encoding='utf-8')
+    return es_page
 
 
 if __name__ == '__main__':

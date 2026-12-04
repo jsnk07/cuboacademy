@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUBO+ Academy · Home</title>
+<link rel="icon" href="assets/cuboplus-cubo-blanco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Instrument+Serif:ital@1&amp;family=Unbounded:wght@700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Martian+Mono:wght@400;500&amp;family=Caveat+Brush&amp;family=Space+Grotesk:wght@500;700&amp;family=Tektur:wght@700;800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F3EF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.88}
+@keyframes rbGlow{0%,100%{opacity:.55}50%{opacity:.95}}
+@keyframes cpDraw{0%{stroke-dashoffset:300}60%,100%{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes drift{to{background-position:68px 0,-68px 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes bobT{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes arm{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-14deg)}}
+@keyframes wob{0%,100%{rotate:-5deg}50%{rotate:1deg}}
+.rbglow{animation:rbGlow 4s ease-in-out infinite}
+.cp-trace path{stroke-dasharray:300;animation:cpDraw 3.4s ease-in-out infinite alternate}
+.cp-node{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.cp-lattice{animation:drift 16s linear infinite}
+.ai-rays{animation:spin 70s linear infinite}
+.ai-cursor{animation:blink 1.1s steps(1) infinite}
+.bob{animation:bobT 3.2s ease-in-out infinite}.d1{animation-delay:.4s}.d2{animation-delay:.8s}.d3{animation-delay:1.2s}
+.wob{transform-origin:left center;animation:wob 2.8s ease-in-out infinite}
+.dc-led{animation:led 1.3s ease-in-out infinite}.dc-led.b{animation-delay:.65s}
+.dc-cube{animation:bobT 2.4s ease-in-out infinite}
+.rb-arm{transform-box:view-box;transform-origin:15px 18px;animation:arm 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Geist', system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 100vh">
+<p role="note" style="margin: 0; padding: 10px 24px; background: #FFF4D6; color: #3B2F00; border-bottom: 1px solid #E8D9A8; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.5; letter-spacing: .04em; text-align: center"><strong>PROOF OF CONCEPT</strong> · Site in development. Sign-in, module certificates, credentials and some dates are for demonstration.</p>
+
+<header style="background: #0B0D12; color: #F4F3EF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<a href="index.html" aria-label="CUBO+ Academy, home" style="display: flex; align-items: center"><img src="assets/cuboplus-academy-blanco.png" alt="CUBO+ Academy" style="height: 50px; width: auto"></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500; flex: 1 1 auto">
+<a href="#escuelas">Schools</a>
+<a href="cursos.html">Courses</a>
+<a href="aula.html">Open classroom</a>
+<a href="#calendario">Cohort 2027</a>
+<a href="verificar.html">Credentials</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div role="group" aria-label="Language" style="display: flex; border: 1px solid #2A2E38; border-radius: 999px; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 12px">
+<a href="index.html" hreflang="es" lang="es" onclick="try{localStorage.setItem('cuboLang','es')}catch(e){}" style="display: flex; align-items: center; background: transparent; color: #A9ADB8; padding: 0 12px; min-height: 36px">ES</a>
+<a href="index-en.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('cuboLang','en')}catch(e){}" aria-current="page" style="display: flex; align-items: center; background: #F4F3EF; color: #0B0D12; padding: 0 12px; min-height: 36px">EN</a>
+</div>
+<a href="panel.html" style="font-size: 15px; font-weight: 500; padding: 12px 6px">Sign in</a>
+<a href="panel.html" style="background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px">Create account</a>
+</div>
+</div>
+</header>
+
+<section style="background: #0B0D12; color: #F4F3EF; border-top: 1px solid #1C1F27">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 22px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #A9ADB8">cuboplus.academy · El Salvador</p>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(48px, 6.4vw, 88px); line-height: 1; letter-spacing: -.035em">One academy.<br>Four ways to <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #F7931A">build.</span></h1>
+<p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #C9CCD4; max-width: 620px">Bitcoin with CUBO+. Artificial intelligence with CUBO_ai and its data center and robotics verticals. Courses, cohorts and credentials verifiable on Bitcoin, with your progress saved in one account.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+<a href="aula.html" style="background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 12px">Enter the Open classroom</a>
+<a href="#calendario" style="border: 1px solid #3A3F4B; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 12px">Apply to Cohort 2027</a>
+</div>
+<p style="margin: 18px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #A9ADB8">Free and open · Sign in only to save your progress and certificates</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<a href="#cuboplus" style="display: flex; flex-direction: column; gap: 10px"><span class="bob" style="aspect-ratio: 1; border-radius: 28px; background: #F7931A; display: flex; align-items: center; justify-content: center"><img class="dc-cube" src="assets/cuboplus-cubo-blanco.png" alt="" style="width: 46%; height: auto"></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px">CUBO+</span></a>
+<a href="#cuboai" style="display: flex; flex-direction: column; gap: 10px"><span class="bob d1" style="aspect-ratio: 1; border-radius: 28px; background: #1F3FD8; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 72px; color: #FFFFFF">c<span class="ai-cursor" style="color: #C8F560">_</span></span><span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 16px">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #3D86FF">_ai</span></span></a>
+<a href="#cubodc" style="display: flex; flex-direction: column; gap: 10px"><span class="bob d2" style="aspect-ratio: 1; border-radius: 28px; background: #0C2716; display: flex; align-items: center; justify-content: center"><svg width="56%" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"></rect><rect x="4" y="44" width="56" height="14" rx="3"></rect><rect x="4" y="6" width="14" height="52" rx="3"></rect></g><circle class="dc-led" cx="52" cy="13" r="2.6" fill="#28B24C"></circle><circle class="dc-led b" cx="52" cy="51" r="2.6" fill="#28B24C"></circle><g class="dc-cube"><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"></path><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"></path><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"></path></g></svg></span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 17px">CUBO<span style="color: #28B24C">_dc</span></span></a>
+<a href="#cuborobotics" style="display: flex; flex-direction: column; gap: 10px"><span class="bob d3" style="aspect-ratio: 1; border-radius: 28px; background: #FFD60A; display: flex; align-items: center; justify-content: center"><svg width="56%" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#0D0C06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"></rect><path d="M15 52V24"></path><circle cx="15" cy="18" r="5.5"></circle></g><g class="rb-arm"><g fill="none" stroke="#0D0C06" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 18H44"></path><path d="M44 18v6M35 24h18M35 24v5M53 24v5"></path></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFFBEA"></path><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#26220B"></path><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#0D0C06"></path></g></svg></span><span style="font-family: 'Tektur', sans-serif; font-weight: 800; font-size: 17px">CUBO<span style="font-family: 'Geist Mono', monospace; font-weight: 400; color: #FFEB85">_robotics</span></span></a>
+</div>
+</div>
+</section>
+
+<section id="escuelas" style="max-width: 1280px; margin: 0 auto; padding: 96px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 36px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -.03em; line-height: 1">Schools</h2>
+<p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.5; color: #4B4F5A">Each school keeps its institution, its brand and its voice. Your account, progress and credentials are the same across all of them.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 20px">
+
+<article id="cuboplus" class="cp-lattice" style="position: relative; overflow: hidden; border-radius: 20px; color: #F7EFE5; background-color: #0A1830; background-image: repeating-linear-gradient(30deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px), repeating-linear-gradient(150deg, rgba(247,239,229,.05) 0 1px, transparent 1px 34px); font-family: 'Plus Jakarta Sans', sans-serif; display: flex; flex-direction: column">
+<div style="position: relative; padding: 34px; display: flex; flex-direction: column; gap: 20px; flex: 1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<img src="assets/cuboplus-blanco.png" alt="CUBO+" style="height: 40px; width: auto; flex: 0 0 auto">
+<svg class="cp-trace" aria-hidden="true" viewBox="0 0 220 90" style="flex: 0 1 200px; min-width: 0; height: auto"><path d="M14 74H90L130 26H196" fill="none" stroke="#F7931A" stroke-width="4" stroke-linejoin="round"></path><circle cx="14" cy="74" r="9" fill="#0A1830" stroke="#F7931A" stroke-width="4"></circle><circle class="cp-node" cx="14" cy="74" r="3" fill="#F7931A"></circle><circle cx="204" cy="26" r="9" fill="#0A1830" stroke="#F7931A" stroke-width="4"></circle><circle class="cp-node" cx="204" cy="26" r="3" fill="#F7931A"></circle></svg>
+</div>
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #FFB25B">Bitcoin and Lightning · National Bitcoin Office</p>
+<p style="margin: 0; font-weight: 800; font-size: 54px; line-height: .98; letter-spacing: -.04em">Learn it.<br>Build it.<br><span style="display: inline-block; margin-top: 6px; background: #F7931A; color: #0A1830; padding: 2px 16px 8px">Prove <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">it.</span></span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D9D2C8; max-width: 460px">Bitcoin and Lightning training by the National Bitcoin Office since 2023. Mixed teams of developers and business students, real projects and a jury at Demo Day.</p>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 6px">
+<a href="cursos.html" style="background: #F7931A; color: #0A1830; font-weight: 800; font-size: 15px; padding: 14px 20px">See courses</a>
+<a href="#calendario" style="border: 1px solid #A8B6CC; font-weight: 700; font-size: 15px; padding: 13px 20px">How to apply</a>
+<span style="margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #F7931A">Apply · Feb 1, 2027</span>
+</div>
+</div>
+</article>
+
+<article id="cuboai" style="position: relative; overflow: hidden; border-radius: 20px; color: #FFFFFF; background: #1F3FD8; font-family: 'Instrument Sans', sans-serif; display: flex; flex-direction: column">
+<span class="ai-rays" aria-hidden="true" style="position: absolute; left: 50%; top: 112%; width: 2600px; height: 2600px; margin: -1300px 0 0 -1300px; background: repeating-conic-gradient(rgba(255,255,255,.08) 0 .6deg, transparent .6deg 11deg)"></span>
+<div style="position: relative; padding: 34px; display: flex; flex-direction: column; gap: 18px; flex: 1">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -.02em">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #9CC2FF"><span class="ai-cursor">_</span>ai</span></span>
+<span style="font-family: 'Martian Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #EEF3FB">Cohort 2027 · ANIA</span>
+</div>
+<p class="wob" style="margin: 6px 0 -8px; font-family: 'Caveat Brush', cursive; font-size: 40px; line-height: 1; color: #C8F560">open call!</p>
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.02; letter-spacing: -.03em; text-transform: uppercase">Don’t just prompt.<br><span style="display: inline-block; margin-top: 8px; background: #FFFFFF; color: #1F3FD8; padding: 2px 14px 6px; box-shadow: 7px 7px 0 #070D1C">Build.</span></p>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: #E4EBFB; max-width: 470px">ANIA's applied AI program: students and young professionals learn to build with agents, RAG and MCP, and prove it on real projects before a jury. Four months, two cohorts a year.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'Martian Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase">
+<li class="bob" style="background: #070D1C; color: #9CC2FF; border-radius: 999px; padding: 7px 13px; rotate: -4deg">Agents</li>
+<li class="bob d1" style="border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 6px 13px; rotate: 3deg">MCP</li>
+<li class="bob d2" style="background: #C8F560; color: #070D1C; border-radius: 999px; padding: 7px 13px; rotate: -2deg">RAG</li>
+<li class="bob d3" style="border: 1.5px solid #FFFFFF; border-radius: 999px; padding: 6px 13px; rotate: 4deg">Evals</li>
+</ul>
+<div style="margin-top: auto; padding: 10px 10px 10px 12px; background: #070D1C; border-radius: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="cursos.html" style="background: #C8F560; color: #070D1C; font-family: 'Martian Mono', monospace; font-weight: 500; font-size: 12px; text-transform: uppercase; padding: 11px 16px; border-radius: 999px">Apply from Feb 1</a>
+<a href="cursos.html" style="margin-left: auto; font-family: 'Martian Mono', monospace; font-size: 12px; text-transform: uppercase; padding: 11px 8px">See courses →</a>
+</div>
+</div>
+</article>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin: 44px 0 18px">
+<h3 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 22px">Verticals of CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #1F3FD8">_ai</span></h3>
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4B4F5A">ANIA · Cohort 2027 · Coming soon</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 20px">
+
+<article id="cubodc" style="position: relative; overflow: hidden; background: #0C2716; border: 1px solid #145320; border-radius: 20px; display: flex; flex-direction: column; font-family: 'Geist', sans-serif; color: #E9F8D8">
+<span aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 76px; height: 76px; background: #145320"></span>
+<span aria-hidden="true" style="position: absolute; top: 0; right: 76px; width: 28px; height: 28px; background: #B6F54A"></span>
+<div style="position: relative; padding: 32px; display: flex; flex-direction: column; gap: 16px; flex: 1">
+<p style="margin: 0; padding-right: 110px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #B6F54A">01 · Data centers · Vertical of CUBO_ai</p>
+<div style="display: flex; align-items: center; gap: 18px">
+<svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><g fill="#E9F8D8"><rect x="4" y="6" width="56" height="14" rx="3"></rect><rect x="4" y="44" width="56" height="14" rx="3"></rect><rect x="4" y="6" width="14" height="52" rx="3"></rect></g><circle class="dc-led" cx="52" cy="13" r="2.6" fill="#28B24C"></circle><circle class="dc-led b" cx="52" cy="51" r="2.6" fill="#28B24C"></circle><g class="dc-cube"><path d="M38 23l8 4.5-8 4.5-8-4.5z" fill="#B6F54A"></path><path d="M30 27.5l8 4.5v9l-8-4.5z" fill="#28B24C"></path><path d="M46 27.5l-8 4.5v9l8-4.5z" fill="#145320"></path></g></svg>
+<div>
+<span style="display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 58px; line-height: .9; letter-spacing: -.03em">CUBO<span style="color: #28B24C">_dc</span></span>
+<span style="display: block; margin-top: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #28B24C">Data center technicians</span>
+</div>
+</div>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: -.02em">Keep AI <span style="color: #B6F54A">running.</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCEFD0">A data center technician program run by ANIA, training the people who build and operate the infrastructure that powers AI. International certifications through EPI.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .04em">
+<li style="display: flex; gap: 6px"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; border: 1px solid #B6F54A; color: #B6F54A; border-radius: 999px; padding: 6px 9px">01</span><span style="background: #B6F54A; color: #050807; border-radius: 999px; padding: 6px 14px">Power</span></li>
+<li style="display: flex; gap: 6px"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; border: 1px solid #28B24C; color: #28B24C; border-radius: 999px; padding: 6px 9px">02</span><span style="border: 1px solid #28B24C; border-radius: 999px; padding: 6px 14px">Cooling</span></li>
+<li style="display: flex; gap: 6px"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; border: 1px solid #28B24C; color: #28B24C; border-radius: 999px; padding: 6px 9px">03</span><span style="border: 1px solid #28B24C; border-radius: 999px; padding: 6px 14px">Uptime</span></li>
+</ul>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid #145320; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="dc-mail" style="position: absolute; left: -9999px">Email for CUBO_dc updates</label>
+<input id="dc-mail" type="email" placeholder="you@email.com" style="flex: 1 1 180px; min-width: 0; min-height: 46px; padding: 0 14px; border: 1px solid #28B24C; background: #050807; color: #E9F8D8; font: inherit; font-size: 15px">
+<button type="button" style="min-height: 46px; padding: 0 18px; border: 0; background: #E9F8D8; color: #050807; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer">Apply soon →</button>
+<span style="width: 100%; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #B6F54A">EPI certified · [ Build the cloud. Literally. ]</span>
+</div>
+</div>
+</article>
+
+<article id="cuborobotics" style="position: relative; overflow: hidden; background: #0D0C06; border: 1px solid #26220B; border-radius: 20px; display: flex; flex-direction: column; font-family: 'Geist', sans-serif; color: #FFFBEA">
+<span aria-hidden="true" class="rbglow" style="position: absolute; right: -360px; top: -120px; width: 560px; height: 560px; border-radius: 50%; border: 2px solid #FFD60A; box-shadow: 0 0 50px rgba(255,214,10,.45), inset 0 0 70px rgba(255,214,10,.22)"></span>
+<div style="position: relative; padding: 32px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #E0B800">01 · Physical AI · Vertical of CUBO_ai</p>
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-family: 'Tektur', sans-serif; font-weight: 800; font-size: 64px; line-height: .9">CUBO</span>
+<svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#FFFBEA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="52" width="28" height="6" rx="2"></rect><path d="M15 52V24"></path><circle cx="15" cy="18" r="5.5"></circle></g><g class="rb-arm"><g fill="none" stroke="#FFFBEA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 18H44"></path><path d="M44 18v6M35 24h18M35 24v5M53 24v5"></path></g><path d="M44 31l8 4.5-8 4.5-8-4.5z" fill="#FFEB85"></path><path d="M36 35.5l8 4.5v9l-8-4.5z" fill="#FFD60A"></path><path d="M52 35.5l-8 4.5v9l8-4.5z" fill="#E0B800"></path></g></svg>
+</div>
+<p style="margin: -2px 0 0; font-family: 'Geist Mono', monospace; font-size: 36px; line-height: 1; color: #FFEB85">_robotics</p>
+<p style="margin: 8px 0 0; font-family: 'Tektur', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; max-width: 360px">From first principles to <span style="color: #FFEB85">Physical AI.</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #F3EFD9; max-width: 470px">A new CUBO program brings robotics to El Salvador's talent pipeline. Its curriculum is designed and taught by Dr. Manuel Cardona: code that moves real machines.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">
+<li style="background: #FFD60A; color: #0D0C06; padding: 9px 12px">Sensors</li>
+<li style="border: 1px solid #4A4219; color: #FFEB85; padding: 8px 12px">Control</li>
+<li style="border: 1px solid #4A4219; color: #FFEB85; padding: 8px 12px">Robotic cell</li>
+<li style="border: 1px solid #4A4219; color: #FFEB85; padding: 8px 12px">22 weeks · 6 modules</li>
+<li style="border: 1px solid #4A4219; color: #FFEB85; padding: 8px 12px">Demo Day</li>
+</ul>
+<div style="margin-top: auto; padding-top: 18px; border-top: 1px solid #26220B; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label for="rb-mail" style="position: absolute; left: -9999px">Email for CUBO_robotics updates</label>
+<input id="rb-mail" type="email" placeholder="you@email.com" style="flex: 1 1 180px; min-width: 0; min-height: 46px; padding: 0 14px; border: 1px solid #4A4219; background: #15130A; color: #FFFBEA; font: inherit; font-size: 15px">
+<button type="button" style="min-height: 46px; padding: 0 18px; border: 0; background: #FFFBEA; color: #0D0C06; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer">Apply soon →</button>
+<a href="https://mcardona.com/cuborobotics.html" style="width: 100%; padding: 6px 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #FFEB85">View the curriculum →</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 24px">
+<h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -.03em; line-height: 1">Your path</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<li style="background: #0B0D12; color: #F4F3EF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A9ADB8">01</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.02em">Foundations</span><span style="font-size: 15px; line-height: 1.5; color: #C9CCD4">Five modules (F1–F5) with classes, readings, one DIY per module and a self-check.</span></li>
+<li style="background: #0B0D12; color: #F4F3EF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A9ADB8">02</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.02em">Sprint · Challenge</span><span style="font-size: 15px; line-height: 1.5; color: #C9CCD4">As a team you solve a real challenge: the Build Sprint in CUBO+, The AI Challenge in CUBO_ai.</span></li>
+<li style="background: #0B0D12; color: #F4F3EF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A9ADB8">03</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.02em">Bootcamp</span><span style="font-size: 15px; line-height: 1.5; color: #C9CCD4">A week of classes and labs that ends with a 48-hour hackathon and a 15-minute pitch.</span></li>
+<li style="background: #0B0D12; color: #F4F3EF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A9ADB8">04</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.02em">Credential</span><span style="font-size: 15px; line-height: 1.5; color: #C9CCD4">Your certificate carries a SHA-256 fingerprint signed by the institution and anchored on Bitcoin. Anyone can verify it.</span></li>
+</ol>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -.03em; line-height: 1">Start <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">here</span></h2>
+<a href="cursos.html" style="font-weight: 600; font-size: 16px; border-bottom: 2px solid #0B0D12; padding: 10px 0 2px">See the full catalog</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<a href="curso.html" style="background: #F7EFE5; border: 1px solid #E6D9C6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; color: #0A1830; font-family: 'Plus Jakarta Sans', sans-serif"><span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase"><span style="color: #B3430B">CUBO+ · F1</span><span style="color: #4A5670">Start here</span></span><span style="font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em">Introduction and preparatory courses</span><span style="font-size: 15px; color: #3A4660; line-height: 1.5">Why Bitcoin, how it works, how it improves and the most common myths.</span><span style="font-size: 13px; color: #4A5670">6 lessons · self-check</span></a>
+<a href="curso.html" style="background: #F7EFE5; border: 1px solid #E6D9C6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; color: #0A1830; font-family: 'Plus Jakarta Sans', sans-serif"><span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase"><span style="color: #B3430B">CUBO+ · F4</span><span style="color: #4A5670">Intermediate</span></span><span style="font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em">Lightning Network</span><span style="font-size: 15px; color: #3A4660; line-height: 1.5">Payment channels, atomic routing, BOLTs and the main clients.</span><span style="font-size: 13px; color: #4A5670">4 lessons · DIY with Polar</span></a>
+<a href="cursos.html" style="background: #EEF3FB; border: 1px solid #D3DEF4; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; color: #070D1C; font-family: 'Instrument Sans', sans-serif"><span style="display: flex; justify-content: space-between; font-family: 'Martian Mono', monospace; font-size: 11px; text-transform: uppercase"><span style="color: #1F3FD8">CUBO_ai · F1</span><span style="color: #3F4659">Start here</span></span><span style="font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.25">AI vision and structured thinking</span><span style="font-size: 15px; color: #3F4659; line-height: 1.5">Intelligent systems, model limits, root cause and the builder's mindset.</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #3F4659">5 lessons · self-check</span></a>
+<a href="cursos.html" style="background: #EEF3FB; border: 1px solid #D3DEF4; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; color: #070D1C; font-family: 'Instrument Sans', sans-serif"><span style="display: flex; justify-content: space-between; font-family: 'Martian Mono', monospace; font-size: 11px; text-transform: uppercase"><span style="color: #1F3FD8">CUBO_ai · F5</span><span style="color: #3F4659">Advanced</span></span><span style="font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.25">Language models, agents and MCP</span><span style="font-size: 15px; color: #3F4659; line-height: 1.5">LLMs, RAG systems, agents, the MCP protocol, scalability and sovereign AI.</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #3F4659">5 lessons · Docker + Ollama</span></a>
+</div>
+</section>
+
+<section id="calendario" style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 24px">
+<h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -.03em; line-height: 1">Cohort 2027</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 999 1 560px; min-width: 0; background: #0A1830; color: #F7EFE5; border-radius: 20px; padding: 30px; font-family: 'Plus Jakarta Sans', sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px">
+<img src="assets/cuboplus-blanco.png" alt="CUBO+" style="height: 30px; width: auto">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #F7931A">Key dates</span>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none">
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">Feb 1</span><span>Applications open</span></li>
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">Feb 8 – 26</span><span>Interviews</span></li>
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">Mar 3</span><span>Opening class · classes on Wednesdays and Saturdays</span></li>
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">May 17</span><span>Build Sprint starts</span></li>
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">Jun 12</span><span>Demo Day and individual defense</span></li>
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">Jun 28 – Jul 4</span><span>Technical Bootcamp</span></li>
+<li style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid #22355A"><span style="font-weight: 800; color: #FFB25B">Jul 17</span><span>Graduation</span></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 20px"><a href="panel.html" style="background: #F7931A; color: #0A1830; font-weight: 800; font-size: 15px; padding: 14px 20px">Apply with my account</a><a href="mailto:bitcoin@bitcoin.gob.sv" style="font-size: 14px; color: #D9D2C8; text-decoration: underline">bitcoin@bitcoin.gob.sv</a></div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #1F3FD8; color: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; font-family: 'Instrument Sans', sans-serif">
+<span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 26px">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #9CC2FF">_ai</span> <span style="font-family: 'Unbounded', sans-serif">2027</span></span>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">Applications open February 1. Agents, RAG, MCP: real projects and a real jury.</p>
+<a href="cursos.html" style="align-self: flex-start; background: #C8F560; color: #070D1C; font-family: 'Martian Mono', monospace; font-weight: 500; font-size: 12px; text-transform: uppercase; padding: 11px 16px; border-radius: 999px">Apply from Feb 1</a>
+<a href="mailto:ania@ania.gob.sv" style="font-size: 14px; color: #E4EBFB; text-decoration: underline">ania@ania.gob.sv</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div style="background: #E9F8D8; color: #050807; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px; font-family: 'Space Grotesk', sans-serif"><span style="font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase">Open call · CUBO_dc</span><span style="font-weight: 700; font-size: 30px; line-height: .95; text-transform: uppercase">Cohort <span style="color: #145320">2027</span></span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 6px">Apply soon →</span></div>
+<div style="background: #FFD60A; color: #0D0C06; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 6px; font-family: 'Tektur', sans-serif"><span style="font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase">Open call · _robotics</span><span style="font-weight: 800; font-size: 30px; line-height: .95; text-transform: uppercase">Make it move.</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-top: 6px">Apply soon →</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 24px 96px">
+<div style="background: #0B0D12; color: #F4F3EF; border-radius: 22px; padding: 44px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<div style="flex: 999 1 460px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 46px; letter-spacing: -.03em; line-height: 1">Verify a <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #F7931A">credential.</span></h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #C9CCD4">Every certificate carries its own printed SHA-256 fingerprint, signed by ONBTC or ANIA and anchored on Bitcoin. Enter the code or scan the QR to check that it is authentic.</p>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<label for="cert-id" style="width: 100%; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #A9ADB8">Certificate code</label>
+<input id="cert-id" type="text" placeholder="CUBO-2027-…" style="flex: 1 1 220px; min-width: 0; min-height: 50px; padding: 0 14px; border: 1px solid #2A2E38; border-radius: 10px; background: #15181F; color: #F4F3EF; font-family: 'Geist Mono', monospace; font-size: 15px">
+<a href="verificar.html" style="display: flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: 10px; background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 15px">Verify</a>
+</form>
+</div>
+</section>
+
+<footer style="background: #FFFFFF; border-top: 1px solid #E2E0DA">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<img src="assets/cuboplus-academy.png" alt="CUBO+ Academy" style="height: 72px; width: auto; align-self: flex-start">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<img src="assets/onbtc.png" alt="National Bitcoin Office" style="height: 44px; width: auto">
+<img src="assets/ania.png" alt="ANIA, National Artificial Intelligence Agency" style="height: 30px; width: auto">
+</div>
+</div>
+<nav aria-label="Footer" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 48px; font-size: 15px; font-weight: 500">
+<a href="cursos.html">Courses</a>
+<a href="#calendario">Cohort 2027</a>
+<a href="verificar.html">Verify a credential</a>
+<a href="https://github.com/jsnk07">Open content on GitHub</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #4B4F5A">Contact</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800">CUBO+</span><br><a href="mailto:bitcoin@bitcoin.gob.sv" style="text-decoration: underline">bitcoin@bitcoin.gob.sv</a></p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="font-weight: 600">CUBO_ai · CUBO_dc · CUBO_robotics</span><br><a href="mailto:ania@ania.gob.sv" style="text-decoration: underline">ania@ania.gob.sv</a></p>
+</div>
+</div>
+<p style="margin: 0; padding: 18px 24px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #4B4F5A; border-top: 1px solid #E2E0DA">Republic of El Salvador · CUBO+ (ONBTC) · CUBO_ai, CUBO_dc and CUBO_robotics (ANIA)</p>
+</footer>
+</div>
+</body>
+</html>

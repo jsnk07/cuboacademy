@@ -50,8 +50,8 @@ a{color:inherit;text-decoration:none}a:hover{opacity:.88}
 </nav>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div role="group" aria-label="Idioma" style="display: flex; border: 1px solid #2A2E38; border-radius: 999px; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 12px">
-<button type="button" aria-pressed="true" style="background: #F4F3EF; color: #0B0D12; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">ES</button>
-<button type="button" aria-pressed="false" style="background: transparent; color: #A9ADB8; border: 0; padding: 0 12px; min-height: 36px; font: inherit; cursor: pointer">EN</button>
+<a href="index.html" hreflang="es" lang="es" onclick="try{localStorage.setItem('cuboLang','es')}catch(e){}" aria-current="page" style="display: flex; align-items: center; background: #F4F3EF; color: #0B0D12; padding: 0 12px; min-height: 36px">ES</a>
+<a href="index-en.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('cuboLang','en')}catch(e){}" style="display: flex; align-items: center; background: transparent; color: #A9ADB8; padding: 0 12px; min-height: 36px">EN</a>
 </div>
 <a href="panel.html" style="font-size: 15px; font-weight: 500; padding: 12px 6px">Iniciar sesión</a>
 <a href="panel.html" style="background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px">Crear cuenta</a>

@@ -269,8 +269,10 @@ const narrow = () => { try { return window.innerWidth <= 900; } catch (e) { retu
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { data: null, lang: 'es', school: 'cubo', mod: 3, view: 2, done: {}, ans: {}, quiz: {}, signed: false, modal: false, email: '', nav: !narrow() };
-    try { const s = JSON.parse(localStorage.getItem('cuboAula2') || 'null'); if (s && s.signed) Object.assign(this.state, { done: s.done || {}, ans: s.ans || {}, quiz: s.quiz || {}, signed: true, email: s.email || '', lang: s.lang || 'es' }); } catch (e) {}
+    let pref = 'es';
+    try { const l = localStorage.getItem('cuboLang'); if (l === 'en' || l === 'es') pref = l; } catch (e) {}
+    this.state = { data: null, lang: pref, school: 'cubo', mod: 3, view: 2, done: {}, ans: {}, quiz: {}, signed: false, modal: false, email: '', nav: !narrow() };
+    try { const s = JSON.parse(localStorage.getItem('cuboAula2') || 'null'); if (s && s.signed) Object.assign(this.state, { done: s.done || {}, ans: s.ans || {}, quiz: s.quiz || {}, signed: true, email: s.email || '', lang: pref }); } catch (e) {}
   }
   componentDidMount() {
     fetch(AULA_URL).then(r => r.json()).then(d => this.setState({ data: d })).catch(() => {});
@@ -296,7 +298,8 @@ class Component extends DCLogic {
     const closeIfNarrow = () => (narrow() ? { nav: false } : {});
     const base = { t, th, loading: !st.data, ready: !!st.data, isGuest: !st.signed, isSigned: st.signed, showModal: st.modal, email: st.email,
       navOpenStr: st.nav ? 'true' : 'false', toggleNav: () => this.setState({ nav: !st.nav }), closeNav: () => this.setState({ nav: false }),
-      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }),
+      setEs: () => { try { localStorage.setItem('cuboLang', 'es'); } catch (e) {} this.setState({ lang: 'es' }); },
+      setEn: () => { try { localStorage.setItem('cuboLang', 'en'); } catch (e) {} this.setState({ lang: 'en' }); },
       esPressed: st.lang === 'es' ? 'true' : 'false', enPressed: st.lang === 'en' ? 'true' : 'false',
       esBg: st.lang === 'es' ? th.onDeep : 'transparent', esFg: st.lang === 'es' ? th.deep : th.onDeep,
       enBg: st.lang === 'en' ? th.onDeep : 'transparent', enFg: st.lang === 'en' ? th.deep : th.onDeep,
