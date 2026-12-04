@@ -20,7 +20,7 @@ El contenido es libre y gratuito. Iniciar sesión solo sirve para guardar el pro
 - **[Astro](https://astro.build) + TypeScript** para el sitio: páginas estáticas en español (`/`) e inglés (`/en/`).
 - **C++ compilado a WebAssembly** para verificar certificados en el navegador: SHA-256 y pruebas de Merkle (`cpp/verify.cpp` → `public/verify.wasm`), sin dependencias.
 - Las vistas interactivas (catálogo, Aula abierta, verificación) usan un renderizador propio de plantillas (`src/lib/render.ts`).
-- Las fotos de clases y hackatones se redibujan en un `<canvas>` con el estilo de cada escuela (`src/islands/photoArt.ts`): puntos naranja para CUBO+, matriz de píxeles para CUBO_ai y líneas amarillas para la robótica. Al pasar el cursor, una lupa muestra la foto original.
+- Las fotos de clases y hackatones se muestran en un `<canvas>` con los colores de cada escuela (`src/islands/photoArt.ts`): la foto se tiñe de sombras a luces (azul marino, naranja y crema para CUBO+; azul para CUBO_ai; amarillo para la robótica) con una textura de impresión ligera, y aparece al hacer scroll como una trama que se resuelve en la foto. Al pasar el cursor, una lupa muestra la foto original.
 - Al abrir el sitio, una animación presenta el logo de CUBO+ Academy (una vez por visita; se omite con movimiento reducido).
 
 ## Páginas
