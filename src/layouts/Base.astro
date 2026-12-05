@@ -23,7 +23,10 @@ const DESCRIPTION = {
 const { lang, page, title, extra = '', background = '#F4F3EF', description = DESCRIPTION[lang] } = Astro.props;
 const site = Astro.site ?? new URL('https://jsnk07.github.io');
 const pageUrl = new URL(url(lang, page, extra), site).href;
-const ogImage = new URL(asset(`assets/og/cuboplus-academy-${lang}.jpg`), site).href;
+// Link previews (WhatsApp, iMessage, social) are always in English, whatever the page language.
+const ogImage = new URL(asset('assets/og/cuboplus-academy-en.jpg'), site).href;
+const ogTitle = tr('en', title);
+const ogDescription = DESCRIPTION.en;
 const es = url('es', page, extra);
 const en = url('en', page, extra);
 const t = (s: string) => tr(lang, s);
@@ -38,19 +41,20 @@ const t = (s: string) => tr(lang, s);
 <meta name="theme-color" content="#0B0D12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CUBO+ Academy">
-<meta property="og:title" content={t(title)}>
-<meta property="og:description" content={description}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
 <meta property="og:url" content={pageUrl}>
-<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_SV'}>
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_SV">
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:secure_url" content={ogImage}>
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content={lang === 'en' ? 'CUBO+ Academy: one academy, four ways to build' : 'CUBO+ Academy: una academia, cuatro formas de construir'}>
+<meta property="og:image:alt" content="CUBO+ Academy: one academy, four ways to build">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content={t(title)}>
-<meta name="twitter:description" content={description}>
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={ogDescription}>
 <meta name="twitter:image" content={ogImage}>
 <link rel="canonical" href={pageUrl}>
 <link rel="apple-touch-icon" href={asset('assets/og/icon-180.png')}>
