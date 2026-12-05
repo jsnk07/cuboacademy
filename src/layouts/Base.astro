@@ -12,9 +12,18 @@ interface Props {
   extra?: string;
   /** Page background, so overscroll matches the design. */
   background?: string;
+  /** Text for search results and link previews. */
+  description?: string;
 }
 
-const { lang, page, title, extra = '', background = '#F4F3EF' } = Astro.props;
+const DESCRIPTION = {
+  es: 'Bitcoin con CUBO+ e inteligencia artificial con CUBO_ai, CUBO_dc y CUBO_robotics. Cursos abiertos, cohortes y credenciales verificables en El Salvador.',
+  en: 'Bitcoin with CUBO+ and artificial intelligence with CUBO_ai, CUBO_dc and CUBO_robotics. Open courses, cohorts and verifiable credentials in El Salvador.',
+};
+const { lang, page, title, extra = '', background = '#F4F3EF', description = DESCRIPTION[lang] } = Astro.props;
+const site = Astro.site ?? new URL('https://jsnk07.github.io');
+const pageUrl = new URL(url(lang, page, extra), site).href;
+const ogImage = new URL(asset(`assets/og/cuboplus-academy-${lang}.jpg`), site).href;
 const es = url('es', page, extra);
 const en = url('en', page, extra);
 const t = (s: string) => tr(lang, s);
@@ -25,6 +34,26 @@ const t = (s: string) => tr(lang, s);
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t(title)}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CUBO+ Academy">
+<meta property="og:title" content={t(title)}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={pageUrl}>
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_SV'}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:secure_url" content={ogImage}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={lang === 'en' ? 'CUBO+ Academy: one academy, four ways to build' : 'CUBO+ Academy: una academia, cuatro formas de construir'}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={t(title)}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<link rel="canonical" href={pageUrl}>
+<link rel="apple-touch-icon" href={asset('assets/og/icon-180.png')}>
 <link rel="icon" href={asset('assets/cuboplus-cubo-blanco.png')}>
 <link rel="alternate" hreflang="es" href={es}>
 <link rel="alternate" hreflang="en" href={en}>
