@@ -44,11 +44,28 @@ const t = (s: string) => tr(lang, s);
   button { font: inherit; }
   .sr-only { position: absolute; left: -9999px; }
   img { max-width: 100%; object-fit: contain; }
+  /* Scroll feedback (src/islands/reveal.ts) */
+  .rv-w { display: inline-block; white-space: nowrap; }
+  html.rv-on .rv-h .rv-c {
+    display: inline-block; opacity: 0; transform: translateY(.5em) rotate(4deg);
+    transition: opacity .45s ease, transform .7s cubic-bezier(.2, .9, .25, 1.15); transition-delay: var(--d);
+  }
+  html.rv-on .rv-h.rv-in .rv-c { opacity: 1; transform: none; }
+  html.rv-on .rv-b { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .75s cubic-bezier(.2, .8, .2, 1); }
+  html.rv-on .rv-b.rv-in { opacity: 1; transform: none; }
+  .rv-progress {
+    position: fixed; left: 0; top: 0; z-index: 900; width: 100%; height: 3px; pointer-events: none;
+    background: linear-gradient(90deg, #F7931A, #3D86FF 55%, #C8F560);
+    transform-origin: left; transform: scaleX(0);
+  }
 </style>
 </head>
 <body>
 <Intro />
 <p role="note" style="margin: 0; padding: 10px 24px; background: #FFF4D6; color: #3B2F00; border-bottom: 1px solid #E8D9A8; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.5; letter-spacing: .04em; text-align: center"><strong>{t('PRUEBA DE CONCEPTO')}</strong> {t('· Sitio en desarrollo. El inicio de sesión, las constancias, los certificados y algunas fechas son de demostración.')}</p>
 <slot />
+<script>
+  import '../islands/reveal.ts';
+</script>
 </body>
 </html>

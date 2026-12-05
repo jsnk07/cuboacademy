@@ -141,9 +141,9 @@ const recent = hackathons().slice(0, 4);
 </section>
 
 <section id="cubodc" class="hm-prog" style="position: relative; overflow: hidden; background: #0C2716; color: #E9F8D8; font-family: 'Geist', sans-serif">
-<span aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 96px; height: 96px; background: #145320"></span>
-<span aria-hidden="true" style="position: absolute; top: 0; right: 96px; width: 34px; height: 34px; background: #B6F54A"></span>
-<div class="hm-wrap hm-vert">
+<span aria-hidden="true" class="dc-sq big"></span>
+<span aria-hidden="true" class="dc-sq small"></span>
+<div class="hm-wrap hm-vert" style="position: relative; z-index: 1">
 <div>
 <p class="hm-eyebrow" style="color: #B6F54A">03 · {L('Centros de datos · vertical de CUBO_ai · próximamente', 'Data centers · vertical of CUBO_ai · coming soon')}</p>
 <div style="display: flex; align-items: center; gap: 18px; margin-top: 18px">
@@ -278,7 +278,7 @@ const recent = hackathons().slice(0, 4);
 <img src={asset("assets/cuboplus-academy.png")} alt="CUBO+ Academy" style="height: 72px; width: auto; align-self: flex-start">
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
 <img src={asset("assets/onbtc.png")} alt={t("Oficina Nacional de Bitcoin")} style="height: 44px; width: auto">
-<img src={asset("assets/ania.png")} alt={t("ANIA, Agencia Nacional de Inteligencia Artificial")} style="height: 30px; width: auto">
+<img src={asset("assets/ania.png")} alt={t("ANIA, Agencia Nacional de Inteligencia Artificial")} style="height: 24px; width: auto">
 </div>
 </div>
 <nav aria-label={t("Pie de página")} style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 48px; font-size: 15px; font-weight: 500">
@@ -319,6 +319,7 @@ const recent = hackathons().slice(0, 4);
 .dc-led{animation:led 1.3s ease-in-out infinite}.dc-led.b{animation-delay:.65s}
 .dc-cube{animation:bobT 2.4s ease-in-out infinite}
 .rb-arm{transform-box:view-box;transform-origin:15px 18px;animation:arm 3.6s ease-in-out infinite}
+.dc-sq{position:absolute;top:0}.dc-sq.big{right:0;width:96px;height:96px;background:#145320}.dc-sq.small{right:96px;width:34px;height:34px;background:#B6F54A}
 .hm-hero{max-width:1280px;margin:0 auto;padding:80px 24px 96px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:center}
 .hm-index{display:flex;flex-direction:column;border-top:1px solid #2A2E38}
 .hm-index a{display:grid;grid-template-columns:28px 52px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid #2A2E38;transition:background .2s,padding .2s}
@@ -386,5 +387,6 @@ const recent = hackathons().slice(0, 4);
 .hm-list div{grid-template-columns:1fr;gap:4px}
 }
 @media (max-width:520px){.hm-path{grid-template-columns:1fr}.hm-prog{padding:72px 0}}
+@media (max-width:900px){.dc-sq.big{width:44px;height:44px}.dc-sq.small{right:44px;width:16px;height:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>

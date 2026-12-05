@@ -22,6 +22,8 @@ El contenido es libre y gratuito. Iniciar sesión solo sirve para guardar el pro
 - Las vistas interactivas (catálogo, Aula abierta, verificación) usan un renderizador propio de plantillas (`src/lib/render.ts`).
 - Las fotos de clases y hackatones se muestran en un `<canvas>` con los colores de cada escuela (`src/islands/photoArt.ts`): la foto se tiñe de sombras a luces (azul marino, naranja y crema para CUBO+; azul para CUBO_ai; amarillo para la robótica) con una textura de impresión ligera, y aparece al hacer scroll como una trama que se resuelve en la foto. Al pasar el cursor, una lupa muestra la foto original.
 - Al abrir el sitio, una animación presenta el logo de CUBO+ Academy (una vez por visita; se omite con movimiento reducido).
+- Al hacer scroll, los títulos aparecen letra por letra, los bloques de texto suben en secuencia y una barra superior marca el avance (`src/islands/reveal.ts`; se omite con movimiento reducido).
+- En móvil y tableta (hasta 1100 px) el menú se abre con un botón de hamburguesa.
 
 ## Páginas
 

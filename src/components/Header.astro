@@ -23,6 +23,8 @@ const {
   avatar = '#F4F3EF', avatarInk = '#0B0D12',
 } = Astro.props;
 const t = (s: string) => tr(lang, s);
+// The mobile menu needs a solid background even when the header itself is transparent.
+const panel = background === 'transparent' ? '#0B0D12' : background;
 
 const nav: { label: string; href: string; current: boolean }[] = [
   { label: 'Escuelas', href: url(lang, 'home', '#escuelas'), current: false },
@@ -33,28 +35,107 @@ const nav: { label: string; href: string; current: boolean }[] = [
   { label: 'Credenciales', href: url(lang, 'verificar'), current: page === 'verificar' || page === 'certificado' },
 ];
 ---
-<header style={`background: ${background}; color: #F4F3EF; border-bottom: ${borderBottom}`}>
-  <div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px">
-    <a href={url(lang, 'home')} aria-label={t('CUBO+ Academy, inicio')} style="display: flex; align-items: center">
-      <img src={asset('assets/cuboplus-academy-blanco.png')} alt="CUBO+ Academy" style="height: 50px; width: auto">
+<header class="hd" style={`--hd-bg: ${background}; --hd-panel: ${panel}; --hd-line: ${underline}; background: ${background}; color: #F4F3EF; border-bottom: ${borderBottom}`}>
+  <div class="hd-bar">
+    <a href={url(lang, 'home')} aria-label={t('CUBO+ Academy, inicio')} class="hd-logo">
+      <img src={asset('assets/cuboplus-academy-blanco.png')} alt="CUBO+ Academy">
     </a>
-    <nav aria-label={t('Principal')} style="display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; font-weight: 500; flex: 1 1 auto">
-      {nav.map((item) => (
-        <a href={item.href} aria-current={item.current ? 'page' : undefined} style={item.current ? `border-bottom: 2px solid ${underline}` : ''}>{t(item.label)}</a>
-      ))}
-    </nav>
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-      <LangSwitch lang={lang} page={page} extra={extra} />
-      {right === 'auth' ? (
-        <>
-          <a href={url(lang, 'panel')} style="font-size: 15px; font-weight: 500; padding: 12px 6px">{t('Iniciar sesión')}</a>
-          <a href={url(lang, 'panel')} style="background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px">{t('Crear cuenta')}</a>
-        </>
-      ) : (
-        <a href={url(lang, 'panel')} aria-current={page === 'panel' ? 'page' : undefined} style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500">
-          <span aria-hidden="true" style={`width: 36px; height: 36px; border-radius: 50%; background: ${avatar}; color: ${avatarInk}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px`}>{t('TÚ')}</span>{t('Mi panel')}
-        </a>
-      )}
+    <button class="hd-burger" type="button" aria-expanded="false" aria-controls="hd-menu" aria-label={lang === 'en' ? 'Menu' : 'Menú'}>
+      <span></span><span></span><span></span>
+    </button>
+    <div class="hd-menu" id="hd-menu">
+      <nav aria-label={t('Principal')} class="hd-nav">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>{t(item.label)}</a>
+        ))}
+      </nav>
+      <div class="hd-right">
+        <LangSwitch lang={lang} page={page} extra={extra} />
+        {right === 'auth' ? (
+          <>
+            <a href={url(lang, 'panel')} class="hd-signin">{t('Iniciar sesión')}</a>
+            <a href={url(lang, 'panel')} class="hd-cta">{t('Crear cuenta')}</a>
+          </>
+        ) : (
+          <a href={url(lang, 'panel')} aria-current={page === 'panel' ? 'page' : undefined} class="hd-user">
+            <span aria-hidden="true" style={`background: ${avatar}; color: ${avatarInk}`}>{t('TÚ')}</span>{t('Mi panel')}
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var hd = document.currentScript.previousElementSibling;
+    var btn = hd.querySelector('.hd-burger');
+    function set(open) {
+      hd.classList.toggle('hd-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function () { set(!hd.classList.contains('hd-open')); });
+    hd.querySelectorAll('.hd-menu a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && hd.classList.contains('hd-open')) { set(false); btn.focus(); } });
+    matchMedia('(min-width: 1101px)').addEventListener('change', function () { set(false); });
+  })();
+</script>
+
+<style>
+  .hd { position: relative; z-index: 50; }
+  .hd-bar {
+    max-width: 1280px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .hd-logo { display: flex; align-items: center; flex: none; }
+  .hd-logo img { height: 50px; width: auto; }
+  .hd-menu { display: flex; align-items: center; gap: 28px; flex: 1 1 auto; min-width: 0; }
+  .hd-nav { display: flex; gap: 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .hd-nav a { padding: 6px 0; border-bottom: 2px solid transparent; }
+  .hd-nav a[aria-current='page'] { border-bottom-color: var(--hd-line); }
+  .hd-right { display: flex; align-items: center; gap: 12px; flex: none; }
+  .hd-signin { font-size: 15px; font-weight: 500; padding: 12px 6px; }
+  .hd-cta { background: #F4F3EF; color: #0B0D12; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px; white-space: nowrap; }
+  .hd-user { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .hd-user span { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+
+  .hd-burger {
+    display: none; margin-left: auto; width: 48px; height: 48px; padding: 0;
+    border: 1px solid #3A3F4B; border-radius: 12px; background: transparent; color: inherit; cursor: pointer;
+    position: relative;
+  }
+  .hd-burger span {
+    position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform .25s ease, opacity .2s ease, top .25s ease;
+  }
+  .hd-burger span:nth-child(1) { top: 16px; }
+  .hd-burger span:nth-child(2) { top: 23px; }
+  .hd-burger span:nth-child(3) { top: 30px; }
+  .hd-open .hd-burger span:nth-child(1) { top: 23px; transform: rotate(45deg); }
+  .hd-open .hd-burger span:nth-child(2) { opacity: 0; }
+  .hd-open .hd-burger span:nth-child(3) { top: 23px; transform: rotate(-45deg); }
+
+  @media (max-width: 1100px) {
+    .hd-bar { gap: 16px; padding: 12px 20px; }
+    .hd-logo img { height: 42px; }
+    .hd-burger { display: block; }
+    .hd-menu {
+      position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 0;
+      padding: 8px 20px 24px; background: var(--hd-panel);
+      border-bottom: 1px solid #2A2E38; box-shadow: 0 24px 40px rgba(0, 0, 0, .35);
+      visibility: hidden; opacity: 0; transform: translateY(-8px);
+      transition: opacity .22s ease, transform .22s ease, visibility .22s;
+      max-height: calc(100vh - 80px); overflow-y: auto;
+    }
+    .hd-open .hd-menu { visibility: visible; opacity: 1; transform: none; }
+    .hd-nav { flex-direction: column; gap: 0; white-space: normal; font-size: 20px; font-weight: 600; }
+    .hd-nav a { padding: 16px 0; border-bottom: 1px solid #2A2E38; }
+    .hd-nav a[aria-current='page'] { border-bottom-color: #2A2E38; box-shadow: inset 3px 0 0 var(--hd-line); padding-left: 14px; }
+    .hd-right { flex-wrap: wrap; gap: 12px; padding-top: 20px; }
+    .hd-cta { flex: 1 1 auto; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hd-menu, .hd-burger span { transition: none; }
+  }
+</style>

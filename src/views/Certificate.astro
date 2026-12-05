@@ -11,7 +11,7 @@ const t = (s: string) => tr(lang, s);
 <Base lang={lang} page="certificado" title="Certificados oficiales con huella propia" background="#DCDAD4">
 <Header lang={lang} page="certificado"  />
 <h1 class="sr-only">{t("Certificados oficiales con huella propia")}</h1>
-<div style="overflow-x: auto">
+<div style="overflow-x: auto" data-rv-skip>
 <div style="width: 1200px; box-sizing: border-box; padding: 50px; background: #DCDAD4; display: flex; flex-direction: column; gap: 50px">
 
 <article aria-label={t("Certificado CUBO+")} style="position: relative; overflow: hidden; width: 1100px; height: 850px; box-sizing: border-box; background-color: #F7EFE5; background-image: repeating-linear-gradient(30deg, rgba(10,24,48,.045) 0 1px, transparent 1px 34px), repeating-linear-gradient(150deg, rgba(10,24,48,.045) 0 1px, transparent 1px 34px); color: #0A1830; font-family: 'Plus Jakarta Sans', sans-serif; padding: 56px 64px; display: flex; flex-direction: column">
@@ -51,7 +51,7 @@ const t = (s: string) => tr(lang, s);
 <span aria-hidden="true" style="position: absolute; right: 64px; bottom: 300px; width: 46px; height: 46px; background: #C8F560"></span>
 <div style="position: relative; display: flex; justify-content: space-between; align-items: center">
 <span style="font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -.02em">CUBO<span style="font-family: 'Martian Mono', monospace; font-weight: 500; color: #1F3FD8">_ai</span></span>
-<img src={asset("assets/ania.png")} alt={t("ANIA, Agencia Nacional de Inteligencia Artificial")} style="height: 36px; width: auto">
+<img src={asset("assets/ania.png")} alt={t("ANIA, Agencia Nacional de Inteligencia Artificial")} style="height: 28px; width: auto">
 </div>
 <p style="position: relative; margin: 46px 0 0; font-family: 'Martian Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #1F3FD8">Official certificate · Cohort 2027</p>
 <p style="position: relative; margin: 22px 0 0; font-size: 18px; color: #3F4659">{t("Se otorga a")}</p>
