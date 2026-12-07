@@ -1,95 +1,135 @@
 ---
-// "2026 in review": figures from the programs' year-end report (cut-off 6 December 2026),
-// in the dark dot-matrix card style of the bento section.
+// "2026 in review": the programs' year-end report (cut-off 6 December 2026) told with visuals:
+// stacked hour bars, one dot per active student, one square per repository, the selection
+// lifecycle, graduation highlights and the 2027 proposals as icons.
 import type { Lang } from '../i18n/index.ts';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (es: string, en: string) => (lang === 'en' ? en : es);
 const REPORT = 'https://truja503.github.io/process-report/';
+
+const hours = [
+  { name: 'CUBO+', color: '#F7931A', soft: '#7A4A12', classes: 30, workshops: 35 },
+  { name: 'CUBO_ai', color: '#3D86FF', soft: '#22437E', classes: 32, workshops: 77 },
+];
+const MAXH = 109;
+const students = [
+  { name: 'CUBO+', color: '#F7931A', n: 90 },
+  { name: 'CUBO_ai', color: '#3D86FF', n: 90 },
+];
+const repos = [
+  { name: 'CUBO+', color: '#F7931A', n: 25 },
+  { name: 'CUBO_ai', color: '#3D86FF', n: 43 },
+];
+const STAGES = 12, DONE = 9, NOW = 10;
+const plan = [
+  { icon: 'portal', label: L('Portal estudiantil', 'Student portal') },
+  { icon: 'agent', label: L('Agente académico', 'Academic agent') },
+  { icon: 'badge', label: L('Insignias digitales', 'Digital badges') },
+  { icon: 'cred', label: L('Microcredencial MINEDUCYT', 'MINEDUCYT micro-credential') },
+];
+const ICON: Record<string, string> = {
+  plane: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>',
+  cap: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9z"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 4V2H7v2H3v3a4 4 0 0 0 4 4h.3A5 5 0 0 0 11 13.9V17H8v3h8v-3h-3v-3.1a5 5 0 0 0 3.7-2.9h.3a4 4 0 0 0 4-4V4zM5 7V6h2v3a2 2 0 0 1-2-2m14 0a2 2 0 0 1-2 2V6h2z"/></svg>',
+  portal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg>',
+  agent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg>',
+  badge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>',
+  cred: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>',
+};
 ---
 <section class="bn bn-results" id="resultados">
   <div class="bn-wrap">
-    <p class="bn-eyebrow">{L('Informe de cierre · corte al 6 de diciembre de 2026', 'Year-end report · as of December 6, 2026')}</p>
+    <p class="bn-eyebrow">{L('Informe de cierre · al 6 de diciembre de 2026', 'Year-end report · as of December 6, 2026')}</p>
     <h2 class="bn-h">{L('2026 en resumen', '2026 in review')}</h2>
 
-    <div class="bn-grid rs-grid">
-      <article class="bn-card rs-cp" data-wave-card>
-        <p class="bn-card-tag"><i class="bn-led live"></i>CUBO+ · {L('5.ª generación', '5th generation')}</p>
-        <div class="bn-big"><canvas class="bn-dots" data-dots="65" data-dots-color="#F7931A" aria-hidden="true"></canvas><span>{L('horas de formación', 'hours of training')}</span></div>
-        <p class="sr-only">{L('65 horas de formación', '65 hours of training')}</p>
-        <dl class="bn-panel">
-          <div><dt>{L('Clases · 15 × 2 h', 'Classes · 15 × 2 h')}</dt><dd>30 h</dd></div>
-          <div><dt>{L('Talleres · 5 días × 7 h', 'Workshops · 5 days × 7 h')}</dt><dd>35 h</dd></div>
-          <div><dt>{L('Estudiantes activos', 'Active students')}</dt><dd>90</dd></div>
-          <div><dt>{L('Repositorios', 'Repositories')}</dt><dd>25</dd></div>
-          <div><dt>{L('Primera sesión', 'First session')}</dt><dd>{L('9 ago 2026', 'Aug 9, 2026')}</dd></div>
-        </dl>
+    <div class="rs-grid">
+      <article class="bn-card rs-hours" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Horas de formación', 'Hours of training')}</p>
+        <div class="rs-bars">
+          {hours.map((h) => (
+            <div class="rs-bar-row">
+              <span class="rs-bar-name">{h.name}</span>
+              <div class="rs-bar" role="img" aria-label={L(`${h.name}: ${h.classes + h.workshops} horas, ${h.classes} de clases y ${h.workshops} de talleres`, `${h.name}: ${h.classes + h.workshops} hours, ${h.classes} of classes and ${h.workshops} of workshops`)}>
+                <span style={`--w: ${(h.classes / MAXH) * 100}%; background: ${h.color}`}></span>
+                <span style={`--w: ${(h.workshops / MAXH) * 100}%; background: repeating-linear-gradient(135deg, ${h.color} 0 6px, ${h.soft} 6px 10px)`}></span>
+              </div>
+              <b class="rs-bar-total">{h.classes + h.workshops}<small>h</small></b>
+            </div>
+          ))}
+        </div>
+        <p class="rs-legend"><i class="solid"></i>{L('Clases', 'Classes')}<i class="striped"></i>{L('Talleres', 'Workshops')}</p>
         <canvas class="bn-dither" aria-hidden="true"></canvas>
       </article>
 
-      <article class="bn-card rs-ai" data-wave-card>
-        <p class="bn-card-tag"><i class="bn-led live"></i>CUBO_ai · {L('2.ª generación', '2nd generation')}</p>
-        <div class="bn-big"><canvas class="bn-dots" data-dots="109" data-dots-color="#3D86FF" aria-hidden="true"></canvas><span>{L('horas de formación', 'hours of training')}</span></div>
-        <p class="sr-only">{L('109 horas de formación', '109 hours of training')}</p>
-        <dl class="bn-panel">
-          <div><dt>{L('Clases · 16 × 2 h', 'Classes · 16 × 2 h')}</dt><dd>32 h</dd></div>
-          <div><dt>{L('Talleres · 11 días × 7 h', 'Workshops · 11 days × 7 h')}</dt><dd>77 h</dd></div>
-          <div><dt>{L('Estudiantes activos', 'Active students')}</dt><dd>90</dd></div>
-          <div><dt>{L('Repositorios de la organización', 'Organization repositories')}</dt><dd>43</dd></div>
-          <div><dt>{L('Primera sesión', 'First session')}</dt><dd>{L('23 ago 2026', 'Aug 23, 2026')}</dd></div>
-        </dl>
-        <canvas class="bn-dither" aria-hidden="true"></canvas>
-      </article>
-
-      <article class="bn-card" data-wave-card>
-        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Graduación de junio 2026', 'June 2026 graduation')}</p>
-        <div class="bn-big"><canvas class="bn-dots" data-dots="49" data-dots-color="#C8F560" aria-hidden="true"></canvas><span>{L('graduados', 'graduates')}</span></div>
-        <p class="sr-only">{L('49 graduados', '49 graduates')}</p>
-        <dl class="bn-panel">
-          <div><dt>{L('Residencia Mempool en Japón', 'Mempool residency in Japan')}</dt><dd>{L('3 estudiantes', '3 students')}</dd></div>
-          <div><dt>{L('Becas Plan B Summer School', 'Plan B Summer School scholarships')}</dt><dd>9</dd></div>
-          <div><dt>{L('Hackathon del Summer School', 'Summer School hackathon')}</dt><dd>{L('2.º lugar', '2nd place')}</dd></div>
-        </dl>
-        <canvas class="bn-dither" aria-hidden="true"></canvas>
-      </article>
-
-      <article class="bn-card" data-wave-card>
-        <p class="bn-card-tag"><i class="bn-led soon"></i>{L('Selección en curso', 'Selection in progress')}</p>
-        <div class="bn-big"><canvas class="bn-dots" data-dots="21" data-dots-color="#F4F3EF" aria-hidden="true"></canvas><span>{L('perfiles por programa · Top 21', 'profiles per program · Top 21')}</span></div>
-        <p class="sr-only">{L('Top 21 por programa', 'Top 21 per program')}</p>
-        <dl class="bn-panel">
-          <div><dt>{L('Etapa del ciclo', 'Lifecycle stage')}</dt><dd>{L('10 de 12', '10 of 12')}</dd></div>
-          <div><dt>Bootcamps</dt><dd>{L('en preparación', 'in preparation')}</dd></div>
-          <div><dt>{L('Próximas cohortes', 'Next cohorts')}</dt><dd>{L('CUBO+ 6.ª · CUBO_ai 3.ª', 'CUBO+ 6th · CUBO_ai 3rd')}</dd></div>
-        </dl>
-        <canvas class="bn-dither" aria-hidden="true"></canvas>
-      </article>
-
-      <article class="bn-card rs-wide" data-wave-card>
-        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Proyectos aplicados', 'Applied projects')}</p>
-        <div class="rs-cols">
-          <div>
-            <h3>CUBO+ · Build Sprint</h3>
-            <ul class="rs-tags"><li>Grupo Cacao</li><li>RemesasSV</li><li>Getaways El Salvador</li></ul>
-          </div>
-          <div>
-            <h3>{L('CUBO_ai · Hackatones', 'CUBO_ai · Hackathons')}</h3>
-            <ul class="rs-tags"><li>BoxLang AI</li><li>The Game Studio</li><li>AI in Action</li></ul>
-          </div>
+      <article class="bn-card rs-students" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Estudiantes activos', 'Active students')}</p>
+        <div class="rs-people">
+          {students.map((s) => (
+            <div>
+              <div class="rs-dotgrid" role="img" aria-label={`${s.name}: ${s.n}`}>
+                {Array.from({ length: s.n }, (_, i) => <i style={`--i: ${i}; background: ${s.color}`}></i>)}
+              </div>
+              <p><b>{s.n}</b> {s.name}</p>
+            </div>
+          ))}
         </div>
         <canvas class="bn-dither" aria-hidden="true"></canvas>
       </article>
 
-      <article class="bn-card rs-wide" data-wave-card>
-        <p class="bn-card-tag"><i class="bn-led soon"></i>{L('Propuesta para 2027', 'Proposed for 2027')}</p>
-        <ol class="rs-plan">
-          <li><b>{L('Portal estudiantil', 'Student portal')}</b></li>
-          <li><b>{L('Agente académico', 'Academic agent')}</b><span>{L('con supervisión humana', 'with human oversight')}</span></li>
-          <li><b>{L('Insignias digitales', 'Digital badges')}</b></li>
-          <li><b>{L('Microcredencial MINEDUCYT', 'MINEDUCYT micro-credential')}</b><span>{L('meta: mediados de 2027, pendiente de aprobación', 'target: mid-2027, pending approval')}</span></li>
-        </ol>
-        <a class="bn-btn" href={REPORT} target="_blank" rel="noopener">{L('Ver el informe completo', 'Read the full report')} ↗</a>
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Repositorios', 'Repositories')}</p>
+        <div class="rs-repos">
+          {repos.map((r) => (
+            <div>
+              <div class="rs-squares" role="img" aria-label={`${r.name}: ${r.n}`}>
+                {Array.from({ length: r.n }, (_, i) => <i style={`--i: ${i}; background: ${r.color}; opacity: ${(0.45 + ((i * 37) % 55) / 100).toFixed(2)}`}></i>)}
+              </div>
+              <p><b>{r.n}</b> {r.name}</p>
+            </div>
+          ))}
+        </div>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Graduación · junio 2026', 'Graduation · June 2026')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots="49" data-dots-color="#C8F560" aria-hidden="true"></canvas><span>{L('graduados', 'graduates')}</span></div>
+        <p class="sr-only">{L('49 graduados', '49 graduates')}</p>
+        <ul class="rs-icons">
+          <li><span set:html={ICON.plane}></span><b>3</b><small>{L('Mempool · Japón', 'Mempool · Japan')}</small></li>
+          <li><span set:html={ICON.cap}></span><b>9</b><small>{L('Becas Plan B', 'Plan B grants')}</small></li>
+          <li><span set:html={ICON.trophy}></span><b>{L('2.º', '2nd')}</b><small>Hackathon</small></li>
+        </ul>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led soon"></i>{L('Selección 2027', '2027 selection')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots="21" data-dots-color="#F4F3EF" aria-hidden="true"></canvas><span>Top 21 × 2</span></div>
+        <div class="rs-stages" role="img" aria-label={L(`Etapa ${NOW} de ${STAGES}`, `Stage ${NOW} of ${STAGES}`)}>
+          {Array.from({ length: STAGES }, (_, i) => <i class={i < DONE ? 'done' : i === NOW - 1 ? 'now' : ''} style={`--i: ${i}`}></i>)}
+        </div>
+        <p class="rs-stage-label"><b>{NOW}</b>/{STAGES} {L('etapas', 'stages')}</p>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card rs-projects" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Proyectos', 'Projects')}</p>
+        <ul class="rs-chips">
+          <li style="--c: #F7931A">Grupo Cacao</li><li style="--c: #F7931A">RemesasSV</li><li style="--c: #F7931A">Getaways El Salvador</li>
+          <li style="--c: #3D86FF">BoxLang AI</li><li style="--c: #3D86FF">The Game Studio</li><li style="--c: #3D86FF">AI in Action</li>
+        </ul>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card rs-plan-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led soon"></i>{L('Viene en 2027', 'Coming in 2027')}</p>
+        <ul class="rs-plan">
+          {plan.map((p) => <li><span set:html={ICON[p.icon]}></span>{p.label}</li>)}
+        </ul>
+        <a class="bn-btn" href={REPORT} target="_blank" rel="noopener">{L('Informe completo', 'Full report')} ↗</a>
         <canvas class="bn-dither" aria-hidden="true"></canvas>
       </article>
     </div>
@@ -98,29 +138,79 @@ const REPORT = 'https://truja503.github.io/process-report/';
 
 <script>
   import '../islands/bento.ts';
+  // Bars, dots and squares fill in when the card reaches the screen.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('rs-on'); io.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.rs-grid .bn-card').forEach((c) => io.observe(c));
 </script>
 
 <style is:global>
   .bn-results { padding-top: 96px; }
-  .rs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .rs-grid .bn-card { min-width: 0; }
-  .rs-cp { box-shadow: inset 0 3px 0 #F7931A; }
-  .rs-ai { box-shadow: inset 0 3px 0 #3D86FF; }
-  .rs-wide { grid-column: span 2; }
-  .rs-grid .bn-big span { font-size: 14px; line-height: 1.3; }
-  .rs-grid .bn-panel dd { white-space: nowrap; }
-  .rs-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .rs-cols h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: #D9DAE0; }
-  .rs-tags { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .rs-tags li { background: #22242A; border: 1px solid #2E3038; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
-  .rs-plan { margin: 0; padding: 0; list-style: none; counter-reset: rp; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .rs-plan li { background: #22242A; border-radius: 14px; padding: 12px 14px 12px 40px; position: relative; display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
-  .rs-plan li::before { counter-increment: rp; content: counter(rp, decimal-leading-zero); position: absolute; left: 13px; top: 13px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #8E929D; }
-  .rs-plan span { color: #9A9EA8; font-size: 13px; }
+  .rs-hours, .rs-students { grid-column: span 2; }
+  .rs-plan-card { grid-column: 1 / -1; }
+  .rs-plan-card .bn-btn { max-width: 360px; width: 100%; margin: 4px auto 0; }
+
+  .rs-bars { display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+  .rs-bar-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 64px; align-items: center; gap: 14px; }
+  .rs-bar-name { font-size: 14px; font-weight: 600; color: #D9DAE0; }
+  .rs-bar { display: flex; height: 34px; border-radius: 10px; background: #22242A; overflow: hidden; gap: 3px; }
+  .rs-bar span { width: 0; transition: width 1.1s cubic-bezier(.2, .8, .2, 1); }
+  .rs-on .rs-bar span { width: var(--w); }
+  .rs-on .rs-bar span + span { transition-delay: .35s; }
+  .rs-bar-total { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -.02em; text-align: right; }
+  .rs-bar-total small { font-size: 15px; color: #9A9EA8; margin-left: 2px; }
+  .rs-legend { margin: 6px 0 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9A9EA8; }
+  .rs-legend i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; margin-left: 8px; }
+  .rs-legend i:first-child { margin-left: 0; }
+  .rs-legend .solid { background: #D9DAE0; }
+  .rs-legend .striped { background: repeating-linear-gradient(135deg, #D9DAE0 0 3px, #5A5E68 3px 5px); }
+
+  .rs-people, .rs-repos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .rs-people p, .rs-repos p { margin: 10px 0 0; font-size: 14px; color: #9A9EA8; }
+  .rs-people b, .rs-repos b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #F4F3EF; margin-right: 4px; }
+  .rs-dotgrid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 5px; }
+  .rs-dotgrid i { aspect-ratio: 1; border-radius: 50%; opacity: .12; transform: scale(.4); transition: opacity .3s, transform .3s; transition-delay: calc(var(--i) * 9ms); }
+  .rs-on .rs-dotgrid i { opacity: 1; transform: none; }
+  .rs-squares { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .rs-squares i { aspect-ratio: 1; border-radius: 3px; transform: scale(0); transition: transform .35s cubic-bezier(.2, .9, .25, 1.3); transition-delay: calc(var(--i) * 18ms); }
+  .rs-on .rs-squares i { transform: none; }
+
+  .rs-icons { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rs-icons li { background: #22242A; border-radius: 14px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+  .rs-icons span { width: 22px; height: 22px; color: #C8F560; }
+  .rs-icons span svg { width: 100%; height: 100%; }
+  .rs-icons b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; }
+  .rs-icons small { font-size: 11px; color: #9A9EA8; line-height: 1.2; }
+
+  .rs-stages { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  .rs-stages i { height: 26px; border-radius: 5px; background: #22242A; }
+  .rs-on .rs-stages i.done { background: #F4F3EF; transition: background .2s calc(var(--i) * 70ms); }
+  .rs-on .rs-stages i.now { background: #F5B642; animation: bnBlink 1.4s ease-in-out infinite; }
+  .rs-stage-label { margin: 0; font-size: 14px; color: #9A9EA8; }
+  .rs-stage-label b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #F4F3EF; }
+
+  .rs-chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rs-chips li { display: flex; align-items: center; gap: 8px; background: #22242A; border-radius: 999px; padding: 9px 14px; font-size: 14px; font-weight: 600; }
+  .rs-chips li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+
+  .rs-plan { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .rs-plan li { background: #22242A; border-radius: 14px; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.25; }
+  .rs-plan span { width: 26px; height: 26px; color: #F5B642; }
+  .rs-plan span svg { width: 100%; height: 100%; }
+
   @media (max-width: 1100px) { .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) and (min-width: 701px) { .rs-plan { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 700px) {
     .rs-grid { grid-template-columns: 1fr; }
-    .rs-wide { grid-column: auto; }
-    .rs-cols, .rs-plan { grid-template-columns: 1fr; }
+    .rs-hours, .rs-students, .rs-plan-card { grid-column: auto; }
+    .rs-plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rs-bar-row { grid-template-columns: 64px minmax(0, 1fr) 54px; gap: 10px; }
+    .rs-bar-total { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rs-bar span, .rs-dotgrid i, .rs-squares i { transition: none; }
   }
 </style>

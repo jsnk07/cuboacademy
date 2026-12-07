@@ -304,16 +304,18 @@ function setupHub(section: HTMLElement) {
 function setupCards(section: HTMLElement) {
   const cards = [...section.querySelectorAll<HTMLElement>('[data-wave-card]')];
   cards.forEach((card) => {
-    const dots = card.querySelector<HTMLCanvasElement>('.bn-dots')!;
+    const dots = card.querySelector<HTMLCanvasElement>('.bn-dots');
     const dither = card.querySelector<HTMLCanvasElement>('.bn-dither')!;
-    if (dots.dataset.countdown) {
+    if (dots?.dataset.countdown) {
       const target = new Date(dots.dataset.countdown + 'T00:00:00');
       const days = Math.max(0, Math.ceil((target.getTime() - Date.now()) / 86400000));
       dots.dataset.dots = String(days).padStart(2, '0');
     }
-    const render = () => drawDots(dots, dots.dataset.dots || '', dots.dataset.dotsColor || '#F4F3EF', dots.dataset.icon);
-    render();
-    new ResizeObserver(render).observe(card);
+    if (dots) {
+      const render = () => drawDots(dots, dots.dataset.dots || '', dots.dataset.dotsColor || '#F4F3EF', dots.dataset.icon);
+      render();
+      new ResizeObserver(render).observe(card);
+    }
     let last = 0;
     const wave = () => {
       const now = performance.now();
