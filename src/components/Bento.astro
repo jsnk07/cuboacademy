@@ -76,10 +76,10 @@ const daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 86400
             <canvas class="bn-dither" aria-hidden="true"></canvas>
           </div>
           {tiles.map((t) => (
-            <button class={`bn-key ${t.pos}`} style={`--c: ${t.color}`} type="button" data-tile={t.id} data-color={t.color} data-screen={t.screen}
+            <button class={`bn-key ${t.pos}`} style={`--c: ${t.color}`} type="button" data-morph={t.id} data-tile={t.id} data-color={t.color} data-screen={t.screen}
               data-tag={t.tag} data-title={t.title} data-sub={t.sub} data-href={t.href} aria-pressed="false" aria-label={`${t.label}: ${t.title}`}>
               <i class={`bn-led ${t.led}`}></i>
-              <span class="bn-ico" set:html={ICONS[t.id]}></span>
+              <span class="bn-ico" data-morph-icon set:html={ICONS[t.id]}></span>
               <small>{t.label}</small>
             </button>
           ))}
@@ -88,7 +88,7 @@ const daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 86400
           <p class="bn-cap-tag" data-cap-tag>{tiles[0].tag}</p>
           <h3 data-cap-title>{tiles[0].title}</h3>
           <p data-cap-sub>{tiles[0].sub}</p>
-          <a data-cap-href href={tiles[0].href}>{L('Ver más', 'Learn more')} →</a>
+          <a data-cap-href href={tiles[0].href} data-morph={tiles[0].id} data-title={tiles[0].title} data-tag={tiles[0].tag}>{L('Ver más', 'Learn more')} →</a>
         </div>
       </article>
 
@@ -135,6 +135,7 @@ const daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 86400
 
 <script>
   import '../islands/bento.ts';
+  import '../islands/morph.ts';
 </script>
 
 <style is:global>
@@ -216,6 +217,15 @@ const daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 86400
   .bn-btn { margin-top: auto; display: block; text-align: center; padding: 15px; border-radius: 999px; background: #2A2C33; font-weight: 600; font-size: 15px; transition: background .2s, color .2s; }
   .bn-btn:hover, .bn-btn:focus-visible { color: #08090C; background-color: #F4F3EF; background-image: radial-gradient(#08090C 1.1px, transparent 1.4px); background-size: 7px 7px; opacity: 1; }
 
+  /* Program transition (src/islands/morph.ts) */
+  .mo-veil { position: fixed; inset: 0; z-index: 940; background: rgba(8,9,12,.38); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .mo-card { position: fixed; z-index: 950; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.45); color: var(--mo-ink); text-align: center; padding: 0 24px; box-sizing: border-box; }
+  .mo-key { width: 120px; height: 120px; border-radius: 30px; display: flex; align-items: center; justify-content: center; flex: none;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFEBE3 55%, #E2DDD2 100%); box-shadow: 0 4px 0 #C9C3B6, 0 10px 0 #B8B1A3, 0 26px 40px rgba(0,0,0,.35), inset 0 1px 0 #fff; }
+  .mo-key svg { width: 56px; height: 56px; }
+  .mo-key .mk-big { width: 100%; height: 100%; border-radius: 30px; display: flex; align-items: center; justify-content: center; }
+  .mo-text p { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mo-accent); }
+  .mo-text h2 { margin: 8px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(26px, 6vw, 36px); line-height: 1.05; letter-spacing: -.02em; }
   .bn-dither { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
   .bn-rgb { animation: bnRgb .9s steps(6); }
   @keyframes bnRgb {

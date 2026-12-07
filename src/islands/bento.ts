@@ -7,7 +7,6 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 
 /* ── Dot-matrix LED text ─────────────────────────────────────────────── */
 
-const ROWS = 11;
 const ICONS: Record<string, string[]> = {
   check: [
     '...........',
@@ -24,31 +23,55 @@ const ICONS: Record<string, string[]> = {
   ],
 };
 
+// 5×7 pixel font: reliable LED lettering on every device.
+const FONT: Record<string, string[]> = {
+  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+  '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'],
+  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
+  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
+  C: ['01110', '10001', '10000', '10000', '10000', '10001', '01110'],
+  D: ['11100', '10010', '10001', '10001', '10001', '10010', '11100'],
+  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01111'],
+  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+  I: ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
+  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
+  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
+  M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+  N: ['10001', '10001', '11001', '10101', '10011', '10001', '10001'],
+  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
+  V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
+  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
+};
+
 function bitmapFor(text: string, icon?: string): boolean[][] {
   if (icon && ICONS[icon]) return ICONS[icon].map((r) => [...r].map((c) => c === '#'));
-  const off = document.createElement('canvas');
-  const fs = Math.round(ROWS * 1.28);
-  const g = off.getContext('2d', { willReadFrequently: true })!;
-  g.font = `700 ${fs}px "Geist", "Plus Jakarta Sans", system-ui, sans-serif`;
-  const w = Math.ceil(g.measureText(text).width) + 2;
-  off.width = w;
-  off.height = ROWS;
-  g.font = `700 ${fs}px "Geist", "Plus Jakarta Sans", system-ui, sans-serif`;
-  g.fillStyle = '#fff';
-  g.textBaseline = 'alphabetic';
-  g.fillText(text, 1, ROWS - 0.5);
-  const px = g.getImageData(0, 0, w, ROWS).data;
-  const grid: boolean[][] = [];
-  for (let y = 0; y < ROWS; y++) {
-    grid.push([]);
-    for (let x = 0; x < w; x++) grid[y].push(px[(y * w + x) * 4 + 3] > 120);
+  const chars = [...text.toUpperCase()].map((ch) => FONT[ch] || FONT[' ']);
+  const rows: boolean[][] = [];
+  for (let y = -1; y <= 7; y++) {
+    const row: boolean[] = [false];
+    chars.forEach((g, i) => {
+      for (let x = 0; x < 5; x++) row.push(y >= 0 && y < 7 && g[y][x] === '1');
+      if (i < chars.length - 1) row.push(false);
+    });
+    row.push(false);
+    rows.push(row);
   }
-  // Trim empty columns at both ends.
-  const lit = (x: number) => grid.some((r) => r[x]);
-  let a = 0, b = w - 1;
-  while (a < b && !lit(a)) a++;
-  while (b > a && !lit(b)) b--;
-  return grid.map((r) => r.slice(Math.max(0, a - 1), b + 2));
+  return rows;
 }
 
 function drawDots(canvas: HTMLCanvasElement, text: string, color: string, icon?: string) {
@@ -217,6 +240,9 @@ function setupHub(section: HTMLElement) {
       capTitle.textContent = k.dataset.title!;
       capSub.textContent = k.dataset.sub!;
       capHref.href = k.dataset.href!;
+      capHref.dataset.morph = k.dataset.morph!;
+      capHref.dataset.title = k.dataset.title!;
+      capHref.dataset.tag = k.dataset.tag!;
     };
     if (animate) playWave(dither, swap, cap);
     else swap();
@@ -251,9 +277,11 @@ function setupHub(section: HTMLElement) {
   };
   const stopAuto = () => { auto = false; clearTimeout(timer); };
 
+  // Hovering or focusing a key previews it on the hub; clicking opens it (src/islands/morph.ts).
   keys.forEach((k) => {
-    k.addEventListener('click', () => { stopAuto(); if (k !== current) show(k); });
-    k.addEventListener('focus', stopAuto);
+    k.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; stopAuto(); if (k !== current) show(k); });
+    k.addEventListener('focus', () => { stopAuto(); if (k !== current) show(k); });
+    k.addEventListener('click', stopAuto);
   });
 
   new IntersectionObserver((entries) => {
