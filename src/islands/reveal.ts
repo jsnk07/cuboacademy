@@ -9,7 +9,7 @@
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const SKIP = '.hd, #cubo-intro, #app, [role="note"], [data-rv-skip], nav, form, button';
+const SKIP = '.hd, #cubo-intro, #app, .sr-only, [role="note"], [data-rv-skip], nav, form, button';
 
 function splitLetters(h: HTMLElement) {
   h.setAttribute('aria-label', (h.innerText || h.textContent || '').replace(/\s+/g, ' ').trim());

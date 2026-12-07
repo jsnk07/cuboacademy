@@ -1,0 +1,253 @@
+---
+// "The academy, connected": a bento section for the homepage.
+// · Hub card: CUBO+ Academy as a device on a fluid background, wired by glossy cables to
+//   keycap tiles (the four programs, the Open classroom and credentials). Picking a tile lights
+//   its cable and switches the hub's LED display.
+// · Dark cards with dot-matrix numbers: the 2027 cohort countdown, a verifiable credential and
+//   the 2026 hackathons. Content changes pass through a dithered pixel wave.
+// Logic in src/islands/bento.ts.
+import type { Lang } from '../i18n/index.ts';
+import { url } from '../lib/paths.ts';
+import { hackathons } from '../data/eventos.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (es: string, en: string) => (lang === 'en' ? en : es);
+
+const tiles = [
+  { id: 'cuboplus', pos: 'p1', color: '#F7931A', led: 'live', label: 'CUBO+', screen: 'BTC',
+    tag: L('CUBO+ · ONBTC', 'CUBO+ · ONBTC'),
+    title: L('Bitcoin y Lightning', 'Bitcoin and Lightning'),
+    sub: L('Oficina Nacional de Bitcoin, desde 2023. Cinco módulos, Demo Day y bootcamp.', 'National Bitcoin Office, since 2023. Five modules, Demo Day and a bootcamp.'),
+    href: url(lang, 'home', '#cuboplus') },
+  { id: 'cuboai', pos: 'p2', color: '#3D86FF', led: 'live', label: 'CUBO_ai', screen: 'AI',
+    tag: 'CUBO_ai · ANIA',
+    title: L('Inteligencia artificial aplicada', 'Applied artificial intelligence'),
+    sub: L('Agentes, RAG y MCP. Cuatro meses, dos cohortes al año y The AI Challenge.', 'Agents, RAG and MCP. Four months, two cohorts a year and The AI Challenge.'),
+    href: url(lang, 'home', '#cuboai') },
+  { id: 'cubodc', pos: 'p3', color: '#28B24C', led: 'soon', label: 'CUBO_dc', screen: 'DC',
+    tag: L('CUBO_dc · próximamente', 'CUBO_dc · coming soon'),
+    title: L('Centros de datos', 'Data centers'),
+    sub: L('Power, cooling y uptime: la infraestructura que hace funcionar la IA.', 'Power, cooling and uptime: the infrastructure that keeps AI running.'),
+    href: url(lang, 'home', '#cubodc') },
+  { id: 'cuborobotics', pos: 'p4', color: '#FFD60A', led: 'soon', label: 'CUBO_robotics', screen: 'ROBOT',
+    tag: L('CUBO_robotics · próximamente', 'CUBO_robotics · coming soon'),
+    title: L('Robótica e IA física', 'Robotics and physical AI'),
+    sub: L('22 semanas, 6 módulos y Demo Day, con el Dr. Manuel Cardona.', '22 weeks, 6 modules and a Demo Day, with Dr. Manuel Cardona.'),
+    href: url(lang, 'home', '#cuborobotics') },
+  { id: 'aula', pos: 'p5', color: '#F4F3EF', led: 'live', label: L('Aula abierta', 'Open classroom'), screen: 'AULA',
+    tag: L('Aula abierta', 'Open classroom'),
+    title: L('Lecciones libres y gratuitas', 'Free, open lessons'),
+    sub: L('Una pregunta al final de cada lección y autoevaluación por módulo.', 'A question at the end of every lesson and a self-check per module.'),
+    href: url(lang, 'aula') },
+  { id: 'verificar', pos: 'p6', color: '#C8F560', led: 'live', label: L('Credenciales', 'Credentials'), screen: 'SHA256',
+    tag: L('Credenciales', 'Credentials'),
+    title: L('Certificados que cualquiera verifica', 'Certificates anyone can verify'),
+    sub: L('Huella SHA-256 y prueba Merkle, comprobadas en tu navegador.', 'SHA-256 fingerprint and Merkle proof, checked in your browser.'),
+    href: url(lang, 'verificar') },
+];
+
+const ICONS: Record<string, string> = {
+  cuboplus: '<svg viewBox="0 0 32 32"><path d="M16 4l11 6v12l-11 6-11-6V10z" fill="#F7931A"/><path d="M16 4l11 6-11 6-11-6z" fill="#FFB25B"/><path d="M16 16v12l11-6V10z" fill="#C56C08"/></svg>',
+  cuboai: '<svg viewBox="0 0 32 32" fill="none" stroke="#1F3FD8" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="8" width="16" height="16" rx="3"/><path d="M12 4v4M20 4v4M12 24v4M20 24v4M4 12h4M4 20h4M24 12h4M24 20h4"/><path d="M13 19l2.2-6h1.6L19 19M14 17h4" stroke-width="1.8"/></svg>',
+  cubodc: '<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="9" rx="2" fill="#145320"/><rect x="5" y="18" width="22" height="9" rx="2" fill="#145320"/><circle cx="22" cy="9.5" r="1.8" fill="#3BE07A"/><circle cx="22" cy="22.5" r="1.8" fill="#3BE07A"/><path d="M9 9.5h7M9 22.5h7" stroke="#B6F54A" stroke-width="2" stroke-linecap="round"/></svg>',
+  cuborobotics: '<svg viewBox="0 0 32 32" fill="none" stroke="#0D0C06" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="25" width="12" height="3" rx="1"/><path d="M8 25V13"/><circle cx="8" cy="10" r="3"/><path d="M11 10h11v4"/><path d="M18 14h8M18 14v3M26 14v3"/><path d="M22 19l3.5 2-3.5 2-3.5-2z" fill="#FFD60A" stroke="none"/></svg>',
+  aula: '<svg viewBox="0 0 32 32" fill="none" stroke="#2A2C33" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8c4-1.5 8-1.5 12 1v17c-4-2.5-8-2.5-12-1z"/><path d="M28 8c-4-1.5-8-1.5-12 1v17c4-2.5 8-2.5 12-1z"/></svg>',
+  verificar: '<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l10 4v8c0 7-4.5 11.5-10 14-5.5-2.5-10-7-10-14V7z" fill="#0B0D12"/><path d="M11 16l3.5 3.5L21.5 12" stroke="#C8F560" stroke-width="2.6"/></svg>',
+};
+
+const nHack = hackathons().filter((e) => e.start.startsWith('2026')).length;
+const daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 86400000));
+---
+<section class="bn" id="academia" data-lang={lang}>
+  <div class="bn-wrap">
+    <p class="bn-eyebrow">{L('La academia, conectada', 'The academy, connected')}</p>
+    <h2 class="bn-h">{L('Cuatro programas. Una sola red.', 'Four programs. One network.')}</h2>
+
+    <div class="bn-grid">
+      <article class="bn-hub-card" aria-label={L('Programas de CUBO+ Academy', 'CUBO+ Academy programs')}>
+        <div class="bn-stage">
+          <div class="bn-fluid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <svg class="bn-cables" aria-hidden="true"></svg>
+          <div class="bn-hub" data-hub>
+            <div class="bn-hub-top"><img src={`${import.meta.env.BASE_URL}assets/intro/cube.png`} alt=""><span>CUBO+ Academy</span><i class="bn-led live"></i></div>
+            <canvas class="bn-dots" data-screen aria-hidden="true"></canvas>
+            <svg class="bn-wave" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><polyline points=""></polyline><circle r="2.4"></circle></svg>
+            <canvas class="bn-dither" aria-hidden="true"></canvas>
+          </div>
+          {tiles.map((t) => (
+            <button class={`bn-key ${t.pos}`} style={`--c: ${t.color}`} type="button" data-tile={t.id} data-color={t.color} data-screen={t.screen}
+              data-tag={t.tag} data-title={t.title} data-sub={t.sub} data-href={t.href} aria-pressed="false" aria-label={`${t.label}: ${t.title}`}>
+              <i class={`bn-led ${t.led}`}></i>
+              <span class="bn-ico" set:html={ICONS[t.id]}></span>
+              <small>{t.label}</small>
+            </button>
+          ))}
+        </div>
+        <div class="bn-caption" aria-live="polite">
+          <p class="bn-cap-tag" data-cap-tag>{tiles[0].tag}</p>
+          <h3 data-cap-title>{tiles[0].title}</h3>
+          <p data-cap-sub>{tiles[0].sub}</p>
+          <a data-cap-href href={tiles[0].href}>{L('Ver más', 'Learn more')} →</a>
+        </div>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Convocatoria 2027', '2027 applications')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots={String(daysTo).padStart(2, '0')} data-dots-color="#F4F3EF" data-countdown="2027-02-01" aria-hidden="true"></canvas><span>{L('días', 'days')}</span></div>
+        <p class="sr-only">{L(`Faltan ${daysTo} días para que abra la convocatoria`, `${daysTo} days until applications open`)}</p>
+        <dl class="bn-panel">
+          <div><dt>{L('Convocatoria', 'Applications')}</dt><dd>{L('1 feb', 'Feb 1')}</dd></div>
+          <div><dt>{L('Clases', 'Classes')}</dt><dd>{L('3 mar', 'Mar 3')}</dd></div>
+          <div><dt>{L('Graduación CUBO+', 'CUBO+ graduation')}</dt><dd>{L('17 jul', 'Jul 17')}</dd></div>
+        </dl>
+        <a class="bn-btn" href="#calendario">{L('Ver calendario', 'See the calendar')}</a>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Credencial verificada', 'Verified credential')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-icon="check" data-dots-color="#C8F560" aria-hidden="true"></canvas><span>CP-2027-0042</span></div>
+        <dl class="bn-panel">
+          <div><dt>SHA-256</dt><dd class="mono">f9933316…78ea0c</dd></div>
+          <div><dt>{L('Prueba Merkle', 'Merkle proof')}</dt><dd>{L('válida', 'valid')}</dd></div>
+          <div><dt>{L('Comprobado en', 'Checked in')}</dt><dd>{L('tu navegador', 'your browser')}</dd></div>
+        </dl>
+        <a class="bn-btn" href={url(lang, 'verificar', 'CP-2027-0042/')}>{L('Verificar', 'Verify')}</a>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Hackatones 2026', '2026 hackathons')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots={String(nHack).padStart(2, '0')} data-dots-color="#F4F3EF" aria-hidden="true"></canvas><span>{L('hackatones', 'hackathons')}</span></div>
+        <p class="sr-only">{L(`${nHack} hackatones en 2026`, `${nHack} hackathons in 2026`)}</p>
+        <dl class="bn-panel">
+          <div><dt>AI in Action</dt><dd>{L('nov', 'Nov')}</dd></div>
+          <div><dt>The Game Studio</dt><dd>{L('nov', 'Nov')}</dd></div>
+          <div><dt>BoxLang AI</dt><dd>{L('oct', 'Oct')}</dd></div>
+        </dl>
+        <a class="bn-btn" href={url(lang, 'eventos')}>{L('Clases y hackatones', 'Classes & hackathons')}</a>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../islands/bento.ts';
+</script>
+
+<style is:global>
+  .bn { background: #08090C; color: #F4F3EF; padding: 104px 0; font-family: 'Geist', system-ui, sans-serif; }
+  .bn-wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+  .bn-eyebrow { margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #8E929D; }
+  .bn-h { margin: 14px 0 40px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); letter-spacing: -.03em; line-height: 1; }
+  .bn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .bn-hub-card { grid-column: 1 / -1; min-width: 0; background: #111216; border: 1px solid #1F2128; border-radius: 28px; padding: 14px 14px 34px; }
+
+  .bn-stage { position: relative; aspect-ratio: 16 / 8; min-height: 420px; border-radius: 20px; overflow: hidden; background: #140F1C; isolation: isolate; }
+  .bn-fluid { position: absolute; inset: -20%; filter: blur(46px) saturate(1.15); z-index: -2; }
+  .bn-fluid span { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: bnDrift 22s ease-in-out infinite alternate; }
+  .bn-fluid span:nth-child(1) { width: 60%; height: 70%; left: 2%; top: 8%; background: radial-gradient(circle, #F7931A 0%, rgba(247,147,26,0) 70%); }
+  .bn-fluid span:nth-child(2) { width: 55%; height: 65%; right: 0; top: 0; background: radial-gradient(circle, #5B3FD8 0%, rgba(91,63,216,0) 70%); animation-duration: 26s; animation-direction: alternate-reverse; }
+  .bn-fluid span:nth-child(3) { width: 50%; height: 60%; left: 30%; bottom: -6%; background: radial-gradient(circle, #B4366B 0%, rgba(180,54,107,0) 70%); animation-duration: 30s; }
+  .bn-fluid span:nth-child(4) { width: 35%; height: 40%; left: 55%; top: 40%; background: radial-gradient(circle, #1F3FD8 0%, rgba(31,63,216,0) 70%); animation-duration: 19s; }
+  .bn-stage::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @keyframes bnDrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(8%, -6%) scale(1.18); } }
+
+  .bn-cables { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .bn-cables .sh { stroke: rgba(0,0,0,.45); stroke-width: 15; fill: none; stroke-linecap: round; }
+  .bn-cables .body { stroke: url(#bnTube); stroke-width: 10; fill: none; stroke-linecap: round; }
+  .bn-cables .hl { stroke: rgba(255,255,255,.75); stroke-width: 2.2; fill: none; stroke-linecap: round; transform: translate(-1.5px, -2px); }
+  .bn-cables .on { stroke-width: 6; fill: none; stroke-linecap: round; stroke-dasharray: 10 16; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 0 6px currentColor); animation: bnFlow 1s linear infinite; }
+  .bn-cables .on.active { opacity: 1; }
+  @keyframes bnFlow { to { stroke-dashoffset: -26; } }
+
+  .bn-hub { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 224px; padding: 12px 14px 12px; border-radius: 24px;
+    background: linear-gradient(180deg, #1C1D22, #0C0D10); border: 1px solid #2E3038;
+    box-shadow: 0 0 0 5px #0A0A0D, 0 0 0 6px #33353D, 0 24px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); overflow: hidden; }
+  .bn-hub-top { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #D9DAE0; }
+  .bn-hub-top img { width: 18px; height: auto; }
+  .bn-hub-top .bn-led { margin-left: auto; }
+  .bn-hub .bn-dots { display: block; margin: 12px auto 4px; height: 40px; }
+  .bn-wave { display: block; width: 100%; height: 30px; }
+  .bn-wave polyline { fill: none; stroke-width: 1.6; stroke: var(--hub, #F7931A); vector-effect: non-scaling-stroke; }
+  .bn-wave circle { fill: #fff; }
+
+  .bn-key { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 78px; height: 78px; padding: 0; cursor: pointer;
+    border: 0; border-radius: 20px; color: #2A2C33;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFEBE3 55%, #E2DDD2 100%);
+    box-shadow: 0 2px 0 #C9C3B6, 0 7px 0 #B8B1A3, 0 18px 26px rgba(0,0,0,.38), inset 0 1px 0 #fff;
+    transition: transform .15s ease, box-shadow .15s ease; }
+  .bn-key:hover { transform: translate(-50%, calc(-50% - 2px)); }
+  .bn-key[aria-pressed='true'] { transform: translate(-50%, calc(-50% + 4px)); box-shadow: 0 1px 0 #C9C3B6, 0 3px 0 #B8B1A3, 0 8px 14px rgba(0,0,0,.4), inset 0 1px 0 #fff, 0 0 0 3px var(--c), 0 0 26px var(--c); }
+  .bn-key:focus-visible { outline: 3px solid #F4F3EF; outline-offset: 4px; }
+  .bn-ico { display: flex; align-items: center; justify-content: center; height: 100%; }
+  .bn-ico svg { width: 30px; height: 30px; }
+  .bn-key small { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); white-space: nowrap; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #F4F3EF; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  .bn-led { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .bn-key .bn-led { position: absolute; top: 9px; right: 9px; }
+  .bn-led.live { background: #3BE07A; box-shadow: 0 0 6px #3BE07A; animation: bnBlink 2.4s ease-in-out infinite; }
+  .bn-led.soon { background: #F5B642; box-shadow: 0 0 6px #F5B642; }
+  @keyframes bnBlink { 50% { opacity: .45; } }
+
+  .p1 { --x: 17%; --y: 24%; } .p2 { --x: 11%; --y: 66%; } .p3 { --x: 83%; --y: 24%; }
+  .p4 { --x: 89%; --y: 66%; } .p5 { --x: 33%; --y: 84%; } .p6 { --x: 67%; --y: 84%; }
+
+  .bn-caption { text-align: center; padding: 26px 16px 0; max-width: 620px; margin: 0 auto; }
+  .bn-cap-tag { margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--hub, #F7931A); }
+  .bn-caption h3 { margin: 8px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+  .bn-caption p:not(.bn-cap-tag) { margin: 8px 0 0; color: #9A9EA8; font-size: 15px; line-height: 1.5; }
+  .bn-caption a { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #5A5E68; padding-bottom: 2px; }
+  .bn-caption.swap h3, .bn-caption.swap p { animation: bnRgb .5s steps(4); }
+
+  .bn-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; background: #17181C; border: 1px solid #23252C; border-radius: 28px; padding: 22px; }
+  .bn-card-tag { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #B9BCC5; }
+  .bn-big { display: flex; align-items: flex-end; gap: 10px; min-height: 64px; }
+  .bn-big .bn-dots { height: 56px; }
+  .bn-big span { font-size: 15px; color: #9A9EA8; padding-bottom: 6px; }
+  .bn-panel { margin: 0; background: #22242A; border-radius: 16px; padding: 4px 16px; }
+  .bn-panel div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2E3038; font-size: 14px; }
+  .bn-panel div:last-child { border-bottom: 0; }
+  .bn-panel dt { color: #9A9EA8; }
+  .bn-panel dd { margin: 0; font-weight: 600; text-align: right; }
+  .bn-panel .mono { font-family: 'Geist Mono', monospace; font-weight: 500; }
+  .bn-btn { margin-top: auto; display: block; text-align: center; padding: 15px; border-radius: 999px; background: #2A2C33; font-weight: 600; font-size: 15px; transition: background .2s, color .2s; }
+  .bn-btn:hover, .bn-btn:focus-visible { color: #08090C; background-color: #F4F3EF; background-image: radial-gradient(#08090C 1.1px, transparent 1.4px); background-size: 7px 7px; opacity: 1; }
+
+  .bn-dither { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+  .bn-rgb { animation: bnRgb .9s steps(6); }
+  @keyframes bnRgb {
+    0%, 100% { text-shadow: none; filter: none; }
+    20% { text-shadow: -3px 0 rgba(255,40,90,.85), 3px 0 rgba(30,150,255,.85); filter: blur(.4px); }
+    50% { text-shadow: 2px 0 rgba(255,40,90,.85), -2px 0 rgba(60,255,160,.8); }
+    80% { text-shadow: -1px 0 rgba(255,200,0,.8), 1px 0 rgba(30,150,255,.8); }
+  }
+
+  @media (max-width: 900px) {
+    .bn-grid { grid-template-columns: 1fr; }
+    .bn-stage { aspect-ratio: 4 / 3; min-height: 0; }
+    .bn { padding: 80px 0; }
+    .bn-caption h3 { font-size: 22px; }
+  }
+  @media (max-width: 700px) {
+    .bn-stage { aspect-ratio: 3 / 4; min-height: 0; }
+    .bn-hub { width: 164px; top: 42%; padding: 10px 12px; border-radius: 20px; }
+    .bn-hub-top { font-size: 11px; }
+    .bn-hub .bn-dots { height: 26px; margin-top: 10px; }
+    .bn-wave { height: 22px; }
+    .bn-key { width: 56px; height: 56px; border-radius: 15px; }
+    .bn-key .bn-led { top: 7px; right: 7px; width: 6px; height: 6px; }
+    .bn-ico svg { width: 22px; height: 22px; }
+    .bn-key small { font-size: 9px; letter-spacing: .04em; top: calc(100% + 10px); }
+    .p1 { --x: 21%; --y: 10%; } .p3 { --x: 79%; --y: 10%; }
+    .p2 { --x: 17%; --y: 63%; } .p4 { --x: 83%; --y: 63%; }
+    .p5 { --x: 33%; --y: 84%; } .p6 { --x: 67%; --y: 84%; }
+    .bn-card { padding: 18px; border-radius: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bn-fluid span, .bn-led.live, .bn-cables .on { animation: none; }
+  }
+</style>
+

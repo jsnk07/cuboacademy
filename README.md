@@ -24,6 +24,7 @@ El contenido es libre y gratuito. Iniciar sesión solo sirve para guardar el pro
 - Al abrir el sitio, una animación presenta el logo de CUBO+ Academy (una vez por visita; se omite con movimiento reducido).
 - Al hacer scroll, los títulos aparecen letra por letra, los bloques de texto suben en secuencia y una barra superior marca el avance (`src/islands/reveal.ts`; se omite con movimiento reducido).
 - En móvil y tableta (hasta 1100 px) el menú se abre con un botón de hamburguesa.
+- La sección «La academia, conectada» del inicio (`src/components/Bento.astro`, `src/islands/bento.ts`) muestra la academia como un dispositivo conectado por cables a teclas de cada programa, con una pantalla LED de puntos; las tarjetas oscuras usan números de matriz de puntos y una onda de píxeles al cambiar.
 
 ## Páginas
 

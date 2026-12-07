@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import { tr, type Lang } from '../i18n/index.ts';
 import { url, asset } from '../lib/paths.ts';
 import PhotoArt from '../components/PhotoArt.astro';
+import Bento from '../components/Bento.astro';
 import { hackathons, fecha } from '../data/eventos.ts';
 import aula from '../../public/data/aula.json';
 
@@ -40,6 +41,8 @@ const recent = hackathons().slice(0, 4);
 </nav>
 </div>
 </section>
+
+<Bento lang={lang} />
 
 <div id="escuelas">
 
