@@ -150,8 +150,8 @@ const daysTo = Math.max(0, Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 86400
   .bn-fluid { position: absolute; inset: -20%; filter: blur(46px) saturate(1.15); z-index: -2; }
   .bn-fluid span { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: bnDrift 22s ease-in-out infinite alternate; }
   .bn-fluid span:nth-child(1) { width: 55%; height: 62%; left: 2%; top: 2%; background: radial-gradient(circle, #F7931A 0%, rgba(247,147,26,0) 70%); }
-  .bn-fluid span:nth-child(2) { width: 55%; height: 65%; right: 0; top: 0; background: radial-gradient(circle, #1F3FD8 0%, rgba(31,63,216,0) 70%); animation-duration: 26s; animation-direction: alternate-reverse; }
-  .bn-fluid span:nth-child(3) { width: 50%; height: 60%; left: 8%; bottom: -8%; background: radial-gradient(circle, #1E9A3F 0%, rgba(30,154,63,0) 70%); animation-duration: 30s; }
+  .bn-fluid span:nth-child(2) { width: 55%; height: 65%; right: 0; top: 0; background: radial-gradient(circle, #1E9A3F 0%, rgba(30,154,63,0) 70%); animation-duration: 26s; animation-direction: alternate-reverse; }
+  .bn-fluid span:nth-child(3) { width: 50%; height: 60%; left: 8%; bottom: -8%; background: radial-gradient(circle, #1F3FD8 0%, rgba(31,63,216,0) 70%); animation-duration: 30s; }
   .bn-fluid span:nth-child(4) { width: 42%; height: 48%; left: 52%; top: 48%; background: radial-gradient(circle, #E8C000 0%, rgba(232,192,0,0) 70%); animation-duration: 19s; }
   .bn-stage::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
