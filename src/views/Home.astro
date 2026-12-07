@@ -5,6 +5,7 @@ import { tr, type Lang } from '../i18n/index.ts';
 import { url, asset } from '../lib/paths.ts';
 import PhotoArt from '../components/PhotoArt.astro';
 import Bento from '../components/Bento.astro';
+import Results from '../components/Results.astro';
 import { hackathons, fecha } from '../data/eventos.ts';
 import aula from '../../public/data/aula.json';
 
@@ -204,6 +205,8 @@ const recent = hackathons().slice(0, 4);
 </section>
 
 </div>
+
+<Results lang={lang} />
 
 <section style="max-width: 1280px; margin: 0 auto; padding: 96px 24px 24px">
 <h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 56px); letter-spacing: -.03em; line-height: 1">{t("Tu recorrido")}</h2>

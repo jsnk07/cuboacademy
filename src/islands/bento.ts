@@ -329,6 +329,6 @@ function setupCards(section: HTMLElement) {
 }
 
 const start = () => {
-  document.querySelectorAll<HTMLElement>('.bn').forEach((s) => { setupHub(s); setupCards(s); });
+  document.querySelectorAll<HTMLElement>('.bn').forEach((s) => { if (s.querySelector('.bn-hub-card')) setupHub(s); setupCards(s); });
 };
 (document.fonts?.ready ?? Promise.resolve()).then(start);

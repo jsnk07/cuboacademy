@@ -1,0 +1,126 @@
+---
+// "2026 in review": figures from the programs' year-end report (cut-off 6 December 2026),
+// in the dark dot-matrix card style of the bento section.
+import type { Lang } from '../i18n/index.ts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = (es: string, en: string) => (lang === 'en' ? en : es);
+const REPORT = 'https://truja503.github.io/process-report/';
+---
+<section class="bn bn-results" id="resultados">
+  <div class="bn-wrap">
+    <p class="bn-eyebrow">{L('Informe de cierre · corte al 6 de diciembre de 2026', 'Year-end report · as of December 6, 2026')}</p>
+    <h2 class="bn-h">{L('2026 en resumen', '2026 in review')}</h2>
+
+    <div class="bn-grid rs-grid">
+      <article class="bn-card rs-cp" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>CUBO+ · {L('5.ª generación', '5th generation')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots="65" data-dots-color="#F7931A" aria-hidden="true"></canvas><span>{L('horas de formación', 'hours of training')}</span></div>
+        <p class="sr-only">{L('65 horas de formación', '65 hours of training')}</p>
+        <dl class="bn-panel">
+          <div><dt>{L('Clases · 15 × 2 h', 'Classes · 15 × 2 h')}</dt><dd>30 h</dd></div>
+          <div><dt>{L('Talleres · 5 días × 7 h', 'Workshops · 5 days × 7 h')}</dt><dd>35 h</dd></div>
+          <div><dt>{L('Estudiantes activos', 'Active students')}</dt><dd>90</dd></div>
+          <div><dt>{L('Repositorios', 'Repositories')}</dt><dd>25</dd></div>
+          <div><dt>{L('Primera sesión', 'First session')}</dt><dd>{L('9 ago 2026', 'Aug 9, 2026')}</dd></div>
+        </dl>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card rs-ai" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>CUBO_ai · {L('2.ª generación', '2nd generation')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots="109" data-dots-color="#3D86FF" aria-hidden="true"></canvas><span>{L('horas de formación', 'hours of training')}</span></div>
+        <p class="sr-only">{L('109 horas de formación', '109 hours of training')}</p>
+        <dl class="bn-panel">
+          <div><dt>{L('Clases · 16 × 2 h', 'Classes · 16 × 2 h')}</dt><dd>32 h</dd></div>
+          <div><dt>{L('Talleres · 11 días × 7 h', 'Workshops · 11 days × 7 h')}</dt><dd>77 h</dd></div>
+          <div><dt>{L('Estudiantes activos', 'Active students')}</dt><dd>90</dd></div>
+          <div><dt>{L('Repositorios de la organización', 'Organization repositories')}</dt><dd>43</dd></div>
+          <div><dt>{L('Primera sesión', 'First session')}</dt><dd>{L('23 ago 2026', 'Aug 23, 2026')}</dd></div>
+        </dl>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Graduación de junio 2026', 'June 2026 graduation')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots="49" data-dots-color="#C8F560" aria-hidden="true"></canvas><span>{L('graduados', 'graduates')}</span></div>
+        <p class="sr-only">{L('49 graduados', '49 graduates')}</p>
+        <dl class="bn-panel">
+          <div><dt>{L('Residencia Mempool en Japón', 'Mempool residency in Japan')}</dt><dd>{L('3 estudiantes', '3 students')}</dd></div>
+          <div><dt>{L('Becas Plan B Summer School', 'Plan B Summer School scholarships')}</dt><dd>9</dd></div>
+          <div><dt>{L('Hackathon del Summer School', 'Summer School hackathon')}</dt><dd>{L('2.º lugar', '2nd place')}</dd></div>
+        </dl>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led soon"></i>{L('Selección en curso', 'Selection in progress')}</p>
+        <div class="bn-big"><canvas class="bn-dots" data-dots="21" data-dots-color="#F4F3EF" aria-hidden="true"></canvas><span>{L('perfiles por programa · Top 21', 'profiles per program · Top 21')}</span></div>
+        <p class="sr-only">{L('Top 21 por programa', 'Top 21 per program')}</p>
+        <dl class="bn-panel">
+          <div><dt>{L('Etapa del ciclo', 'Lifecycle stage')}</dt><dd>{L('10 de 12', '10 of 12')}</dd></div>
+          <div><dt>Bootcamps</dt><dd>{L('en preparación', 'in preparation')}</dd></div>
+          <div><dt>{L('Próximas cohortes', 'Next cohorts')}</dt><dd>{L('CUBO+ 6.ª · CUBO_ai 3.ª', 'CUBO+ 6th · CUBO_ai 3rd')}</dd></div>
+        </dl>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card rs-wide" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led live"></i>{L('Proyectos aplicados', 'Applied projects')}</p>
+        <div class="rs-cols">
+          <div>
+            <h3>CUBO+ · Build Sprint</h3>
+            <ul class="rs-tags"><li>Grupo Cacao</li><li>RemesasSV</li><li>Getaways El Salvador</li></ul>
+          </div>
+          <div>
+            <h3>{L('CUBO_ai · Hackatones', 'CUBO_ai · Hackathons')}</h3>
+            <ul class="rs-tags"><li>BoxLang AI</li><li>The Game Studio</li><li>AI in Action</li></ul>
+          </div>
+        </div>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="bn-card rs-wide" data-wave-card>
+        <p class="bn-card-tag"><i class="bn-led soon"></i>{L('Propuesta para 2027', 'Proposed for 2027')}</p>
+        <ol class="rs-plan">
+          <li><b>{L('Portal estudiantil', 'Student portal')}</b></li>
+          <li><b>{L('Agente académico', 'Academic agent')}</b><span>{L('con supervisión humana', 'with human oversight')}</span></li>
+          <li><b>{L('Insignias digitales', 'Digital badges')}</b></li>
+          <li><b>{L('Microcredencial MINEDUCYT', 'MINEDUCYT micro-credential')}</b><span>{L('meta: mediados de 2027, pendiente de aprobación', 'target: mid-2027, pending approval')}</span></li>
+        </ol>
+        <a class="bn-btn" href={REPORT} target="_blank" rel="noopener">{L('Ver el informe completo', 'Read the full report')} ↗</a>
+        <canvas class="bn-dither" aria-hidden="true"></canvas>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../islands/bento.ts';
+</script>
+
+<style is:global>
+  .bn-results { padding-top: 96px; }
+  .rs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rs-grid .bn-card { min-width: 0; }
+  .rs-cp { box-shadow: inset 0 3px 0 #F7931A; }
+  .rs-ai { box-shadow: inset 0 3px 0 #3D86FF; }
+  .rs-wide { grid-column: span 2; }
+  .rs-grid .bn-big span { font-size: 14px; line-height: 1.3; }
+  .rs-grid .bn-panel dd { white-space: nowrap; }
+  .rs-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .rs-cols h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: #D9DAE0; }
+  .rs-tags { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rs-tags li { background: #22242A; border: 1px solid #2E3038; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+  .rs-plan { margin: 0; padding: 0; list-style: none; counter-reset: rp; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rs-plan li { background: #22242A; border-radius: 14px; padding: 12px 14px 12px 40px; position: relative; display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+  .rs-plan li::before { counter-increment: rp; content: counter(rp, decimal-leading-zero); position: absolute; left: 13px; top: 13px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #8E929D; }
+  .rs-plan span { color: #9A9EA8; font-size: 13px; }
+  @media (max-width: 1100px) { .rs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .rs-grid { grid-template-columns: 1fr; }
+    .rs-wide { grid-column: auto; }
+    .rs-cols, .rs-plan { grid-template-columns: 1fr; }
+  }
+</style>
