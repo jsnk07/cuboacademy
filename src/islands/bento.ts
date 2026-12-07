@@ -101,7 +101,7 @@ function drawDots(canvas: HTMLCanvasElement, text: string, color: string, icon?:
 /* ── Dithered pixel wave ─────────────────────────────────────────────── */
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-const WAVE = ['#F7931A', '#FF4F8B', '#8E5BFF', '#3D86FF', '#28B24C', '#C8F560', '#FFD60A'].map((h) =>
+const WAVE = ['#F7931A', '#3D86FF', '#28B24C', '#FFD60A', '#F7931A'].map((h) =>
   [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
 );
 const waveColor = (u: number) => {
