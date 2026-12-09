@@ -30,12 +30,23 @@ const ogDescription = DESCRIPTION.en;
 const es = url('es', page, extra);
 const en = url('en', page, extra);
 const t = (s: string) => tr(lang, s);
+const FIRMA = `<!--
+        \\|/     \\|/
+         |       |         /\\
+         |       |      /\\/  \\
+        _J      _J    _/      \\_
+     ──────────────────────────────
+     diseño · Juan José Barrera Montano · jsnk07
+-->`;
 ---
 <!doctype html>
 <html lang={lang}>
 <head>
+<Fragment set:html={FIRMA} />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Juan José Barrera Montano">
+<meta name="designer" content="jsnk07">
 <title>{t(title)}</title>
 <meta name="description" content={description}>
 <meta name="theme-color" content="#0B0D12">
