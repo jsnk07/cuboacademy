@@ -1,0 +1,50 @@
+---
+// Firma jsnk07: se dibuja una vez al llegar al footer.
+---
+<a class="jjb" href="https://github.com/jsnk07" target="_blank" rel="noopener" aria-label="Diseño: jsnk07" title="jsnk07" data-made-by="jsnk07">
+  <svg viewBox="0 0 48 32" width="27" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="jjb-d" pathLength="1" style="--t:0s" d="M25 27H47"/>
+    <path class="jjb-d" pathLength="1" style="--t:.3s" d="M27 27q3.5-8 7 0q5.5-13 11 0"/>
+    <path class="jjb-d" pathLength="1" style="--t:.6s" d="M6 27a3 3 0 0 0 3-3V9"/>
+    <path class="jjb-d" pathLength="1" style="--t:.8s" d="M16 27a3 3 0 0 0 3-3V12"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.3s" d="M9 9c-2-3-6-3-8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.35s" d="M9 9c2-3 6-3 8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.45s" d="M9 9c-1.5-1.5-4.5-.5-5.5 2.5"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.5s" d="M9 9c1.5-1.5 4.5-.5 5.5 2.5"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.5s" d="M19 12c-2-3-6-3-8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.55s" d="M19 12c2-3 6-3 8-1"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.65s" d="M19 12c-1.5-1.5-4.5-.5-5.5 2.5"/>
+    <path class="jjb-d" pathLength="1" style="--t:1.7s" d="M19 12c1.5-1.5 4.5-.5 5.5 2.5"/>
+  </svg>
+</a>
+
+<style is:global>
+/* Firma jsnk07 */
+.jjb { display: inline-flex; color: inherit; opacity: .18; transition: opacity .4s ease; }
+.jjb:hover, .jjb:focus-visible { opacity: .9; }
+.jjb.jjb-ready .jjb-d { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.jjb.jjb-ready.jjb-drawn .jjb-d { animation: jjb-draw .7s ease-out var(--t, 0s) forwards; }
+@keyframes jjb-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .jjb.jjb-ready .jjb-d { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
+}
+</style>
+
+<script is:inline>
+(function () {
+  var mark = document.querySelector('.jjb');
+  if (!mark) return;
+  if ('IntersectionObserver' in window) {
+    mark.classList.add('jjb-ready');
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { mark.classList.add('jjb-drawn'); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(mark);
+  }
+  console.log(
+    '%c \\|/ \\|/  /\\ \n  J   J _/  \\_ \n%c jsnk07 · Juan José Barrera Montano ',
+    'font:12px monospace;color:#0F6E56',
+    'font:11px monospace;background:#111;color:#fff;padding:3px 6px'
+  );
+})();
+</script>

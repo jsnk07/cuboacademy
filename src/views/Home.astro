@@ -6,6 +6,7 @@ import { url, asset } from '../lib/paths.ts';
 import PhotoArt from '../components/PhotoArt.astro';
 import Bento from '../components/Bento.astro';
 import Results from '../components/Results.astro';
+import Firma from '../components/Firma.astro';
 import { hackathons, fecha } from '../data/eventos.ts';
 import aula from '../../public/data/aula.json';
 
@@ -299,7 +300,7 @@ const recent = hackathons().slice(0, 4);
 <p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="font-weight: 600">CUBO_ai · CUBO_dc · CUBO_robotics</span><br><a href="mailto:ania@ania.gob.sv" style="text-decoration: underline">ania@ania.gob.sv</a></p>
 </div>
 </div>
-<p style="margin: 0; padding: 18px 24px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #4B4F5A; border-top: 1px solid #E2E0DA">{t("República de El Salvador · CUBO+ (ONBTC) · CUBO_ai, CUBO_dc y CUBO_robotics (ANIA)")}</p>
+<p style="margin: 0; padding: 18px 24px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #4B4F5A; border-top: 1px solid #E2E0DA; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px"><span>{t("República de El Salvador · CUBO+ (ONBTC) · CUBO_ai, CUBO_dc y CUBO_robotics (ANIA)")}</span><Firma /></p>
 </footer>
 </div>
 </Base>
